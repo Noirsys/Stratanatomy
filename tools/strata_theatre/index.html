@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
+  <title>Stratanatomy · Theatre</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Stratanatomy<span class="brand-division">/</span><strong>Theatre</strong></div>
+    <div class="mast-right"><span class="local"><i></i> Local workbench</span><span class="mast-model">Qwen4 35B A3B <span>·</span> Unsloth IQ4_XS</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>Operating theatre<span>.</span></h1><p>Watch a reply take shape, then change the signal and see what comes out.</p></div>
+      <a class="jump" href="#operation">Go to surgery <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="problem" class="problem" hidden role="alert"></div>
+    <div class="board">
+      <aside class="sidebar" aria-label="Recordings">
+        <div class="sidebar-heading"><h2>Recordings</h2><span id="case-count"></span></div>
+        <nav id="cases" aria-label="Choose a recording"></nav>
+        <details class="case-prompt"><summary>Original prompt</summary><p id="prompt"></p></details>
+        <div class="reading-key">
+          <span class="section-label">How to read the map</span>
+          <p>Across is time. Up is depth. Bright cells carry a stronger signal. Each column is one token, usually a word or a piece of one.</p>
+          <p>Each column shows the state that predicted the token underneath it.</p>
+          <a href="#field">Inspect the signal <span aria-hidden="true">↓</span></a>
+        </div>
+      </aside>
+
+      <div class="observatory">
+        <section class="signal" aria-labelledby="signal-title">
+          <div class="signal-header">
+            <div><h2 id="signal-title">Signal map</h2><p id="signal-sub">Residual strength by layer and token</p></div>
+            <label class="map-view"><span>Color scale</span><select id="metric"><option value="relative">Within each layer</option><option value="absolute">Across layers</option></select></label>
+          </div>
+          <div class="plot-frame">
+            <div id="layer-labels" class="layer-labels" aria-label="Pick a layer"></div>
+            <div class="plot">
+              <canvas id="heatmap" tabindex="0" aria-label="Activation heatmap. Use arrow keys to select a token or layer."></canvas>
+              <div class="axis"><span>First token</span><span id="mid-axis"></span><span id="end-axis">Last token</span></div>
+            </div>
+          </div>
+          <div class="playback">
+            <button id="play" class="play" type="button" aria-label="Play tokens">▶</button>
+            <button id="back" class="step" type="button" aria-label="Previous token">‹</button>
+            <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Output token position">
+            <button id="forward" class="step" type="button" aria-label="Next token">›</button>
+            <output id="counter">—</output>
+            <button id="spike" type="button" class="spike" title="Jump to a high-activity token in this layer">Find a spike</button>
+            <div class="legend" aria-label="Low to high strength"><span>Low</span><i></i><span>High</span></div>
+          </div>
+        </section>
+
+        <section class="transcript" aria-labelledby="transcript-title">
+          <div class="transcript-heading"><h2 id="transcript-title">The reply</h2><span>Pick a word to inspect its signal</span></div>
+          <div id="tokens" class="tokens" role="group" aria-label="Generated tokens"></div>
+        </section>
+
+        <section class="field" id="field" aria-labelledby="field-title">
+          <div class="field-heading"><div><h2 id="field-title">Cross-section</h2><p id="field-meta">Signed activation in each hidden coordinate</p></div><span class="polarity"><i></i> Negative <b></b> Positive</span></div>
+          <div id="streams" class="streams"></div>
+          <p class="field-note">Each tile is one of the model’s four residual streams. Click a tile to use it as your steering direction.</p>
+        </section>
+      </div>
+
+      <div class="instruments">
+        <section class="specimen" aria-labelledby="specimen-title">
+          <div class="instrument-heading"><h2 id="specimen-title">Under the probe</h2><span id="layer-chip">—</span></div>
+          <div class="token-display" id="token-text">—</div>
+          <dl class="token-meta"><div><dt>Token ID</dt><dd id="token-id">—</dd></div><div><dt>Signal position</dt><dd id="position">—</dd></div><div><dt title="Root-mean-square activation across all four streams">Strength</dt><dd id="strength">—</dd></div></dl>
+          <div id="mini-bars" class="mini-bars" aria-label="Strength by stream"></div>
+        </section>
+
+        <section id="operation" class="operation" aria-labelledby="operation-title">
+          <div class="instrument-heading"><h2 id="operation-title">Perform surgery</h2><span class="cross" aria-hidden="true">✚</span></div>
+          <p>Add a direction at one layer. Replay the same prompt with and without it.</p>
+          <form id="experiment">
+            <div class="form-two">
+              <label>Target layer<select id="target-layer"></select></label>
+              <label>Direction<select id="direction"><option value="sample">Selected stream</option><option value="random">Seeded random</option></select></label>
+            </div>
+            <div class="selected-direction" id="direction-note">—</div>
+            <label class="scale-label" for="scale">Strength <output id="scale-value" for="scale">1.00</output></label>
+            <input id="scale" type="range" min="-12" max="12" step="0.05" value="1" aria-label="Steering strength">
+            <div class="scale-axis"><span>−12</span><span>0</span><span>+12</span></div>
+            <details class="replay-input">
+              <summary>Replay settings</summary>
+              <label>Prompt override<textarea id="prompt-override" rows="3" maxlength="800" placeholder="Leave empty to use the original prompt"></textarea></label>
+              <label>Tokens per arm<select id="replay-count"><option>24</option><option selected>48</option><option>96</option><option>128</option></select></label>
+            </details>
+            <button id="operate" class="operate" type="submit"><span aria-hidden="true">✚</span> Run operation</button>
+            <p class="operation-note" id="operation-note">Runs locally. Steering acts during the prompt and every generated step.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><div><h2 id="results-title">After the operation</h2><p id="result-status" role="status" aria-live="polite"></p></div><span id="result-parameters"></span></div>
+      <div class="comparison">
+        <div><h3>Control <span id="control-count"></span></h3><p id="control-output"></p></div>
+        <div><h3>Steered <span id="steered-count"></span></h3><p id="steered-output"></p></div>
+      </div>
+      <div id="effect" class="effect" hidden><b>Signal strength at the operated layer</b><div><span>Control</span><span>Steered</span></div><canvas id="comparison-chart" aria-label="Signal strength by token before and after steering"></canvas></div>
+    </section>
+    <footer><span>Stratanatomy · Theatre</span><span>Recorded activations and local interventions</span></footer>
+  </main>
+</body>
+</html>

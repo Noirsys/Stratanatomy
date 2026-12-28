@@ -1,0 +1,709 @@
+diff --git a/engine/cmake/strata_gpu_engine.cmake b/engine/cmake/strata_gpu_engine.cmake
+index cce8af673bd79abd12b3f784854ee6b03bd8c2f5..1d5cf65c633e17f652e944fb4966128bcedf9b13 100644
+--- a/engine/cmake/strata_gpu_engine.cmake
++++ b/engine/cmake/strata_gpu_engine.cmake
+@@ -318,6 +318,10 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
+     src/core/expert_cache.cpp src/core/native_head.cpp src/core/native_dense.cpp src/core/verify.cpp src/core/mtp.cpp src/core/dflash2.cpp
+     src/core/conversation_snapshot.cpp src/core/conversation_state.cpp src/core/conversation_memory.cpp src/core/peer_experts.cpp
+     src/core/arch_defaults.cpp src/core/nv_defaults.cpp src/core/vmm.cpp src/core/conversation_file.cpp)
++  if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND STRATA_ENABLE_CUDA AND NOT STRATA_ENABLE_HIP AND NOT STRATA_HIP_GFX906)
++    target_sources(strata_engine PRIVATE src/core/residual_tap.cpp)
++    target_compile_definitions(strata_engine PUBLIC STRATA_HAVE_RESIDUAL_TAP=1)
++  endif()
+   target_include_directories(strata_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+   target_link_libraries(strata_engine PUBLIC strata_core strata_kernels strata_kernels_cpu ${_strata_gpu_runtime_target})
+   if(STRATA_BUILD_TESTS AND STRATA_ENABLE_CUDA AND NOT STRATA_HIP_GFX906)
+diff --git a/engine/include/strata/artifact/gguf_reader.hpp b/engine/include/strata/artifact/gguf_reader.hpp
+index b573d8a13379dc717c7276276520bba87a6a5783..f90223b740bca9b7036cc3665affeaa06ccfa63f 100644
+--- a/engine/include/strata/artifact/gguf_reader.hpp
++++ b/engine/include/strata/artifact/gguf_reader.hpp
+@@ -341,7 +341,7 @@ struct MetaValue {
+     double num() const { return (type == MetaType::F32 || type == MetaType::F64) ? f : (double)u; }
+ };
+ 
+-inline MetaValue read_value(Cursor& c, MetaType t, int depth = 0) {
++inline MetaValue read_value(Cursor& c, MetaType t, int depth = 0, bool full_array = false) {
+     if (depth > 2) throw std::runtime_error("GGUF: array nesting too deep");
+     MetaValue v;
+     v.type = t;
+@@ -389,7 +389,7 @@ inline MetaValue read_value(Cursor& c, MetaType t, int depth = 0) {
+         v.elem = (MetaType)c.read<uint32_t>();
+         v.count = c.read<uint64_t>();
+         if (v.count > (1u << 24)) throw std::runtime_error("GGUF: implausible array length");
+-        const uint64_t keep = (v.elem != MetaType::STRING && v.elem != MetaType::ARRAY && v.count <= 1024) ? v.count : 64;
++        const uint64_t keep = (full_array || (v.elem != MetaType::STRING && v.elem != MetaType::ARRAY && v.count <= 1024)) ? v.count : 64;
+         v.items.reserve((size_t)std::min<uint64_t>(v.count, keep));
+         for (uint64_t i = 0; i < v.count; ++i) {
+             MetaValue e = read_value(c, v.elem, depth + 1);
+@@ -405,8 +405,9 @@ inline MetaValue read_value(Cursor& c, MetaType t, int depth = 0) {
+ 
+ class GgufFile {
+ public:
+-    explicit GgufFile(const std::string& path) : path_(path) {
+-        try { open(); }
++    /// Diagnostics that emit token text can opt in to retaining the two full vocabulary arrays.
++    explicit GgufFile(const std::string& path, bool full_vocab = false) : path_(path) {
++        try { open(full_vocab); }
+         catch (...) { close(); throw; }
+     }
+     ~GgufFile() { close(); }
+@@ -467,7 +468,7 @@ public:
+     }
+ 
+ private:
+-    void open() {
++    void open(bool full_vocab) {
+ #ifdef _WIN32
+         HANDLE h = CreateFileA(path_.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                                FILE_ATTRIBUTE_NORMAL, nullptr);
+@@ -499,7 +500,7 @@ private:
+         if (p == MAP_FAILED) throw std::runtime_error("mmap failed");
+         base_ = (const uint8_t*)p;
+ #endif
+-        parse();
++        parse(full_vocab);
+     }
+     void close() {
+ #ifdef _WIN32
+@@ -512,7 +513,7 @@ private:
+ #endif
+     }
+ 
+-    void parse() {
++    void parse(bool full_vocab) {
+         Cursor c(base_, size_);
+         const uint32_t magic = c.read<uint32_t>();
+         if (magic != 0x46554747u) throw std::runtime_error("not a GGUF file (bad magic)");
+@@ -525,7 +526,8 @@ private:
+         for (uint64_t i = 0; i < n_kv; ++i) {
+             std::string key = c.str();
+             MetaType t = (MetaType)c.read<uint32_t>();
+-            meta_.emplace(std::move(key), read_value(c, t));
++            const bool keep = full_vocab && (key == "tokenizer.ggml.tokens" || key == "tokenizer.ggml.token_type");
++            meta_.emplace(std::move(key), read_value(c, t, 0, keep));
+         }
+         tensors_.reserve((size_t)n_tensors);
+         // GGUF has no index to arbitrate between two tensors of one name: find() is first-match, so a
+diff --git a/engine/include/strata/core/residual_tap.hpp b/engine/include/strata/core/residual_tap.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..f163b3f432a23db742148c664486e7b7848cc5d1
+--- /dev/null
++++ b/engine/include/strata/core/residual_tap.hpp
+@@ -0,0 +1,38 @@
++// A per-process, prediction-aligned trace of the GGUF verifier's full residual.
++#pragma once
++
++#include <cuda_runtime.h>
++#include <cstdint>
++#include <fstream>
++#include <string>
++#include <vector>
++
++namespace strata::kernels { struct GrShapes; }
++namespace strata::core {
++
++class ResidualTap {
++public:
++    ~ResidualTap();
++    bool init(const char* directory, const char* layers, const std::string& gguf, int layer_count,
++              int width, int streams, int max_rows, std::string& err);
++    void capture(int layer, int row, const float* residual, const float* output, const float* inject,
++                 const kernels::GrShapes& shape, cudaStream_t stream);
++    bool append(int row, int32_t input, int32_t emitted, int64_t position, cudaStream_t stream, std::string& err);
++    bool end_request(cudaStream_t stream, std::string& err);
++
++private:
++    bool flush(cudaStream_t stream, std::string& err);
++    static constexpr int kBatch = 16;
++    int width_ = 0, streams_ = 0;
++    size_t count_ = 0, request_ = 0;
++    float* scratch_ = nullptr;
++    uint16_t *window_ = nullptr, *batch_ = nullptr, *host_ = nullptr;
++    std::vector<int> layers_, slot_;
++    std::vector<std::string> pieces_;
++    std::vector<std::ofstream> rows_;
++    std::ofstream index_;
++    struct Entry { int32_t input, emitted; int64_t position; };
++    std::vector<Entry> pending_;
++};
++
++}  // namespace strata::core
+diff --git a/engine/include/strata/core/verify.hpp b/engine/include/strata/core/verify.hpp
+index c78a852ea68e66a339c157dd1d8a46866eae69ed..ff7bcd9efd8a42f5048c2feb106c3c581a405b44 100644
+--- a/engine/include/strata/core/verify.hpp
++++ b/engine/include/strata/core/verify.hpp
+@@ -98,6 +98,8 @@ struct VerifyHits {
+     int64_t blob = 0;
+ };
+ 
++class ResidualTap;
++
+ class Verifier {
+ public:
+     Verifier() = default;
+@@ -449,6 +451,9 @@ public:
+     /// completed output (the default, the mean of the hc streams: the incoai/Flash-Next tap).  Single-stage verifiers only;
+     /// STRATA_TAP_FILE (research dump) turns the same buffer on without this call.  See core/tap_plan.hpp for the mapping.
+     void set_taps(const std::vector<int>& layers, bool block_input = false) { tap_req_ = layers; tap_block_ = block_input; }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++    void set_residual_tap(ResidualTap* tap) { residual_tap_ = tap; }
++#endif
+     const float* tap_dev() const { return tap_dev_; }
+     bool tapping() const { return tap_on_; }
+     bool tap_block_input() const { return tap_block_; }
+@@ -794,6 +799,9 @@ private:
+     bool tap_on_ = false;
+     bool tap_batch_ = false;                      ///< set_batch_taps
+     bool tap_block_ = false;                      ///< set_taps(..., block_input): the next layer's input (core/tap_plan.hpp), not the layer output
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++    ResidualTap* residual_tap_ = nullptr;
++#endif
+     std::vector<int> tap_req_;                    ///< set_taps
+     std::vector<int> tap_layers_;                 ///< the tapped layer ids (zero-based; completed outputs, or block inputs of that layer)
+     std::vector<int> tap_slot_;                   ///< layer -> slot in tap_layers_, or -1
+diff --git a/engine/src/core/residual_tap.cpp b/engine/src/core/residual_tap.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..c48ced7d23b1347e4a2c5c8d6fec248a074873e4
+--- /dev/null
++++ b/engine/src/core/residual_tap.cpp
+@@ -0,0 +1,208 @@
++#include "strata/core/residual_tap.hpp"
++#include "strata/artifact/gguf_reader.hpp"
++#include "strata/kernels/cvec.hpp"
++#include "strata/kernels/elementwise.hpp"
++#include "strata/kernels/gr.hpp"
++
++#include <algorithm>
++#include <charconv>
++#include <filesystem>
++#include <iomanip>
++#include <sstream>
++
++namespace strata::core {
++namespace {
++
++// GGUF GPT-2 vocab entries use the byte-level alphabet. Special tokens keep their literal text.
++std::string piece_bytes(const std::string& piece, bool special) {
++    if (special) return piece;
++    int bytes[324] = {};
++    int extra = 256;
++    for (int b = 0; b < 256; ++b) {
++        const bool literal = (b >= 33 && b <= 126) || (b >= 161 && b <= 172) || b >= 174;
++        bytes[literal ? b : extra++] = b;
++    }
++    std::string out;
++    for (size_t i = 0; i < piece.size(); ++i) {
++        const unsigned char a = piece[i];
++        int cp = a;
++        if (a >= 0x80) {
++            if (a < 0xc2 || a > 0xc5 || i + 1 == piece.size()) return piece;
++            const unsigned char b = piece[++i];
++            if ((b & 0xc0) != 0x80) return piece;
++            cp = ((a & 31) << 6) | (b & 63);
++        }
++        if (cp >= 324) return piece;
++        out += static_cast<char>(bytes[cp]);
++    }
++    return out;
++}
++
++void json_text(std::ostream& out, const std::string& bytes) {
++    out << '"';
++    for (size_t i = 0; i < bytes.size();) {
++        const unsigned char a = bytes[i];
++        if (a < 0x80) {
++            if (a == '"' || a == '\\') out << '\\' << char(a);
++            else if (a < 32) out << "\\u00" << std::hex << std::setw(2) << std::setfill('0') << int(a) << std::dec;
++            else out << char(a);
++            ++i;
++            continue;
++        }
++        const size_t n = a >= 0xc2 && a <= 0xdf ? 2 : a >= 0xe0 && a <= 0xef ? 3 : a >= 0xf0 && a <= 0xf4 ? 4 : 0;
++        bool valid = n && n <= bytes.size() - i;
++        for (size_t j = 1; valid && j < n; ++j) valid = (static_cast<unsigned char>(bytes[i + j]) & 0xc0) == 0x80;
++        if (valid) {
++            const unsigned char b = bytes[i + 1];
++            valid = !(a == 0xe0 && b < 0xa0) && !(a == 0xed && b >= 0xa0) &&
++                    !(a == 0xf0 && b < 0x90) && !(a == 0xf4 && b >= 0x90);
++        }
++        if (valid) { out.write(bytes.data() + i, n); i += n; }
++        else { out << "\\ufffd"; ++i; }
++    }
++    out << '"';
++}
++
++bool cuda_ok(cudaError_t status, const char* operation, std::string& err) {
++    if (status == cudaSuccess) return true;
++    err = std::string("STRATA_TAP: ") + operation + ": " + cudaGetErrorString(status);
++    return false;
++}
++
++}  // namespace
++
++ResidualTap::~ResidualTap() {
++    if (window_) cudaFree(window_);
++    if (scratch_) cudaFree(scratch_);
++    if (batch_) cudaFree(batch_);
++    if (host_) cudaFreeHost(host_);
++}
++
++bool ResidualTap::init(const char* directory, const char* selection, const std::string& gguf,
++                       int layer_count, int width, int streams, int max_rows, std::string& err) {
++    width_ = width;
++    streams_ = streams;
++    std::string list = selection ? selection : "all";
++    slot_.assign(layer_count, -1);
++    if (list == "all") {
++        for (int layer = 0; layer < layer_count; ++layer) layers_.push_back(layer);
++    } else {
++        std::istringstream parts(list);
++        std::string part;
++        while (std::getline(parts, part, ',')) {
++            int layer = -1;
++            const auto parsed = std::from_chars(part.data(), part.data() + part.size(), layer);
++            if (parsed.ec != std::errc{} || parsed.ptr != part.data() + part.size() || layer < 0 || layer >= layer_count) {
++                err = "STRATA_TAP_LAYERS: expected comma-separated zero-based layers or all";
++                return false;
++            }
++            layers_.push_back(layer);
++        }
++        std::sort(layers_.begin(), layers_.end());
++        if (layers_.empty() || list.back() == ',' || std::adjacent_find(layers_.begin(), layers_.end()) != layers_.end()) {
++            err = "STRATA_TAP_LAYERS: layer selection is empty, duplicated or ends in a comma";
++            return false;
++        }
++    }
++    for (size_t i = 0; i < layers_.size(); ++i) slot_[layers_[i]] = static_cast<int>(i);
++
++    try {
++        const GgufFile model(gguf, /*full_vocab=*/true);
++        const MetaValue* vocab = model.get("tokenizer.ggml.tokens");
++        const MetaValue* types = model.get("tokenizer.ggml.token_type");
++        const MetaValue* kind = model.get("tokenizer.ggml.model");
++        if (!vocab || vocab->elem != MetaType::STRING || vocab->items.empty() || vocab->items.size() != vocab->count || !kind || kind->s != "gpt2") {
++            err = "STRATA_TAP: expected a GGUF GPT-2 vocabulary";
++            return false;
++        }
++        for (size_t i = 0; i < vocab->items.size(); ++i) {
++            const bool special = types && i < types->items.size() && types->items[i].u != 1;
++            pieces_.push_back(piece_bytes(vocab->items[i].s, special));
++        }
++        std::filesystem::create_directories(directory);
++        std::filesystem::path run;
++        for (int i = 0; ; ++i) {
++            run = std::filesystem::path(directory) / ("run-" + std::to_string(i));
++            if (std::filesystem::create_directory(run)) break;
++        }
++        index_.open(run / "index.jsonl", std::ios::binary);
++        for (int layer : layers_) rows_.emplace_back(run / ("layer-" + std::to_string(layer) + ".f16"), std::ios::binary);
++        if (!index_ || std::any_of(rows_.begin(), rows_.end(), [](const auto& file) { return !file; })) {
++            err = "STRATA_TAP: cannot open trace files in " + run.string();
++            return false;
++        }
++    } catch (const std::exception& e) {
++        err = std::string("STRATA_TAP: ") + e.what();
++        return false;
++    }
++    const size_t values = size_t(width_) * streams_;
++    const size_t frame_bytes = values * layers_.size() * sizeof(uint16_t);
++    pending_.reserve(kBatch);
++    return cuda_ok(cudaMalloc(reinterpret_cast<void**>(&scratch_), values * sizeof(float)), "scratch allocation", err) &&
++           cuda_ok(cudaMalloc(reinterpret_cast<void**>(&window_), max_rows * frame_bytes), "window allocation", err) &&
++           cuda_ok(cudaMalloc(reinterpret_cast<void**>(&batch_), kBatch * frame_bytes), "batch allocation", err) &&
++           cuda_ok(cudaHostAlloc(reinterpret_cast<void**>(&host_), kBatch * frame_bytes, cudaHostAllocDefault), "pinned allocation", err);
++}
++
++void ResidualTap::capture(int layer, int row, const float* residual, const float* output, const float* inject,
++                          const kernels::GrShapes& shape, cudaStream_t stream) {
++    const int slot = slot_[layer];
++    if (slot < 0) return;
++    const int values = width_ * streams_;
++    kernels::gr_write(residual, output, inject, shape, scratch_, stream);
++    if (kernels::cvec().covers(layer))
++        kernels::cvec_apply(scratch_, layer, 1, values, nullptr, 0, nullptr, 0, false, stream);
++    kernels::f32_to_f16_bulk(scratch_, window_ + (row * layers_.size() + slot) * values, values, stream);
++}
++
++bool ResidualTap::append(int row, int32_t input, int32_t emitted, int64_t position,
++                         cudaStream_t stream, std::string& err) {
++    if (emitted < 0 || static_cast<size_t>(emitted) >= pieces_.size()) {
++        err = "STRATA_TAP: emitted token is outside the GGUF vocabulary";
++        return false;
++    }
++    const size_t frame = size_t(width_) * streams_ * layers_.size();
++    if (!cuda_ok(cudaMemcpyAsync(batch_ + pending_.size() * frame, window_ + row * frame,
++                                frame * sizeof(uint16_t), cudaMemcpyDeviceToDevice, stream), "queue row", err)) return false;
++    pending_.push_back({input, emitted, position});
++    return pending_.size() < kBatch || flush(stream, err);
++}
++
++bool ResidualTap::flush(cudaStream_t stream, std::string& err) {
++    if (pending_.empty()) return true;
++    const size_t values = size_t(width_) * streams_;
++    const size_t frame = values * layers_.size();
++    if (!cuda_ok(cudaMemcpyAsync(host_, batch_, pending_.size() * frame * sizeof(uint16_t),
++                                cudaMemcpyDeviceToHost, stream), "read batch", err) ||
++        !cuda_ok(cudaStreamSynchronize(stream), "finish batch", err)) return false;
++    for (size_t i = 0; i < pending_.size(); ++i) {
++        const auto& entry = pending_[i];
++        for (size_t j = 0; j < layers_.size(); ++j) {
++            rows_[j].write(reinterpret_cast<const char*>(host_ + i * frame + j * values), values * sizeof(uint16_t));
++            index_ << "{\"request\":" << request_ << ",\"row\":" << count_ + i
++                   << ",\"layer\":" << layers_[j] << ",\"position\":" << entry.position + 1
++                   << ",\"residual_position\":" << entry.position
++                   << ",\"input_token_id\":" << entry.input << ",\"token_id\":" << entry.emitted
++                   << ",\"streams\":" << streams_ << ",\"hidden_size\":" << width_ << ",\"token_text\":";
++            json_text(index_, pieces_[entry.emitted]);
++            index_ << "}\n";
++        }
++    }
++    count_ += pending_.size();
++    pending_.clear();
++    if (index_ && std::all_of(rows_.begin(), rows_.end(), [](const auto& file) { return bool(file); })) return true;
++    err = "STRATA_TAP: writing trace data failed";
++    return false;
++}
++
++bool ResidualTap::end_request(cudaStream_t stream, std::string& err) {
++    if (!flush(stream, err)) return false;
++    ++request_;
++    for (auto& file : rows_) file.flush();
++    index_.flush();
++    if (index_ && std::all_of(rows_.begin(), rows_.end(), [](const auto& file) { return bool(file); })) return true;
++    err = "STRATA_TAP: flushing trace data failed";
++    return false;
++}
++
++}  // namespace strata::core
+diff --git a/engine/src/core/verify.cpp b/engine/src/core/verify.cpp
+index 309004e39579437062b87e767fafa01969e52568..f09dd68fad0d9a72a23d3beace48b43a05bde72b 100644
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -12,6 +12,9 @@
+ #include "strata/core/device_hits_plan.hpp"
+ #include "strata/kernels/gfx_arch.hpp"
+ #include "strata/core/verify.hpp"
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++#include "strata/core/residual_tap.hpp"
++#endif
+ #include "strata/core/peer_experts.hpp"
+ #include "strata/core/pending_cuda_error.hpp"
+ #include "strata/core/window_evict.hpp"
+@@ -3449,6 +3452,13 @@ bool Verifier::record_window(int T, cudaStream_t cs, std::string& err) {
+                                 LoopTarget::kMlp, n, cs, cd_omega_ + tb);
+ #endif
+         stamp(l, 24, grp);
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++        // The next HC read normally folds in this FFN write. Materialize it only in the trace scratch.
++        if (residual_tap_) {
++            for (int t = tb; t < te; ++t)
++                residual_tap_->capture(l, t, Rt(t), bo_ + t * N, inj2_ + t * HC, gs, cs);
++        }
++#endif
+ #ifdef STRATA_WITH_LOOP
+         // LoopCD-Hidden on this step's rows (the core's last layer on the last pass): a tap here takes the corrected rows
+         // after it, as the prompt path does. Always captured when loop_on so per-token thinking gating and per-request
+diff --git a/engine/src/program/generate.cpp b/engine/src/program/generate.cpp
+index b3c1165bf87d07f511418d92213febe35f3b46a3..91b0a70f4c443509851b5e7858a88cad576ae20c 100644
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -165,6 +165,9 @@
+ #endif
+ #include "strata/program/pipe_probe.hpp"
+ #include "strata/kernels/cvec.hpp"
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++#include "strata/core/residual_tap.hpp"
++#endif
+ #ifdef STRATA_WITH_LOOP
+ #include "strata/kernels/loop_adapter.hpp"
+ #endif
+@@ -2798,7 +2801,7 @@ private:
+ // direction and its norm as the scale), into the tables `cvec_upload` takes.  `summary` is what INFO reports;
+ // `digest` identifies the uploaded tables, mode and range exactly (a session file is bound to it).
+ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g, std::string& summary,
+-                          uint64_t& digest, std::string& err) {
++                          uint64_t& digest, std::string& err, bool env_file) {
+     const int64_t L = g.n_layers, N = g.n_embd;
+     std::vector<float> data((size_t) (L * N), 0.0f);
+     std::vector<bool> have((size_t) L, false);
+@@ -2813,11 +2816,26 @@ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g
+             const strata::MetaValue* hint = f.get("controlvector.model_hint");
+             if (hint != nullptr && hint->s != "qwen4exp")
+                 std::fprintf(stderr, "strata generate: %s was made for '%s', not qwen4exp\n", path.c_str(), hint->s.c_str());
++            float file_scale = scale;
++            if (env_file) {
++                if (const auto* v = f.get("controlvector.scale")) {
++                    if (!v->is_num() || !std::isfinite(file_scale = static_cast<float>(v->num()))) {
++                        err = path + ": invalid controlvector.scale";
++                        return false;
++                    }
++                }
++            }
+             int found = 0;
+             for (const strata::TensorInfo& t : f.tensors()) {
+                 if (t.name.rfind("direction.", 0) != 0) continue;
+-                const long l = std::strtol(t.name.c_str() + 10, nullptr, 10);
+-                if (l < 1 || l >= L) continue;   // layer 0 has no vector; past the model is ignored, as in llama.cpp
++                const char* number = t.name.c_str() + 10;
++                char* end = nullptr;
++                const long l = std::strtol(number, &end, 10);
++                if (env_file && (end == number || *end != '\0' || l < 0 || l >= L || have[(size_t) l])) {
++                    err = path + ": invalid or duplicate layer " + t.name;
++                    return false;
++                }
++                if (l < (env_file ? 0 : 1) || l >= L) continue;
+                 if (t.type != 0 || t.elements() != (uint64_t) N) {
+                     err = path + ": " + t.name + " must be " + std::to_string((long long) N) + " f32";
+                     return false;
+@@ -2830,7 +2848,23 @@ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g
+                     return false;
+                 }
+                 const float* src = reinterpret_cast<const float*>(f.tensor_data(t));
+-                for (int64_t j = 0; j < N; ++j) data[(size_t) (l * N + j)] += scale * src[j];
++                float layer_scale = file_scale;
++                if (env_file) {
++                    if (const auto* v = f.get("controlvector.scale." + std::to_string(l))) {
++                        if (!v->is_num() || !std::isfinite(layer_scale = static_cast<float>(v->num()))) {
++                            err = path + ": invalid scale for " + t.name;
++                            return false;
++                        }
++                    }
++                }
++                for (int64_t j = 0; j < N; ++j) {
++                    const float delta = layer_scale * src[j];
++                    if (env_file && !std::isfinite(delta)) {
++                        err = path + ": nonfinite scaled value in " + t.name;
++                        return false;
++                    }
++                    data[(size_t) (l * N + j)] += delta;
++                }
+                 have[(size_t) l] = true;
+                 ++found;
+             }
+@@ -2840,7 +2874,7 @@ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g
+             return false;
+         }
+     }
+-    const int first = o.cvec_first <= 0 ? 1 : o.cvec_first;
++    const int first = env_file ? 0 : o.cvec_first <= 0 ? 1 : o.cvec_first;
+     const int last = (o.cvec_last <= 0 || o.cvec_last >= L) ? (int) L - 1 : o.cvec_last;
+     const int single = o.cvec_mode == 0 ? o.cvec_single : -1;
+     if (single >= 0 && (single >= L || !have[(size_t) single])) {
+@@ -2853,6 +2887,7 @@ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g
+         const int64_t src = single >= 0 ? single : l;
+         if (!have[(size_t) src]) continue;
+         const float* d = data.data() + (size_t) (src * N);
++        if (env_file && std::all_of(d, d + N, [](float x) { return x == 0.0f; })) continue;
+         if (o.cvec_mode == 0) {
+             double nrm = 0.0;
+             for (int64_t j = 0; j < N; ++j) nrm += (double) d[j] * d[j];
+@@ -2866,6 +2901,10 @@ bool load_control_vectors(const Options& o, const strata::core::ModelGeometry& g
+         }
+         ++steered;
+     }
++    if (env_file && steered == 0) {
++        std::fprintf(stderr, "STRATA_STEER: all scaled vectors are zero\n");
++        return true;
++    }
+     if (steered == 0) { err = "the control vector has no direction in layers " + std::to_string(first) + ".." + std::to_string(last); return false; }
+     if (!strata::kernels::cvec_upload(dir, s, o.cvec_mode, first, last, N, g.hc, err)) return false;
+     {
+@@ -6410,12 +6449,63 @@ int main(int argc, char** argv) {
+         strata::kernels::mrope_table_set(d_mrope);
+     }
+     strata::kernels::ple_set_native_postops(o.native_ple_postops);
++    const char* steer_path = std::getenv("STRATA_STEER");
++    const char* steer_reply = std::getenv("STRATA_STEER_REPLY_ONLY");
++    const char* tap_dir = std::getenv("STRATA_TAP");
++    const bool steer_env = steer_path && *steer_path;
++    const bool steer_reply_only = steer_reply && std::strcmp(steer_reply, "1") == 0;
++    const bool tap_env = tap_dir && *tap_dir;
++    if (steer_reply_only) {
++        if (!steer_env || !o.serve) {
++            std::fprintf(stderr, "STRATA_STEER_REPLY_ONLY=1 needs STRATA_STEER and --serve\n");
++            return 2;
++        }
++        // A generated row was steered in its old reply. It is unsteered when read as an earlier prompt row later.
++        o.prompt_cache = 0;
++        o.conversation_cache_mib = 0;
++    }
++    if (steer_env || tap_env) {
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++        if (!native_pack || g.family != strata::ModelFamily::Qwen4Exp || multi_gpu ||
++            o.batch > 0 || o.gpu_only_full || o.gpu_stages || o.graph_only || o.native_shards.empty()) {
++            std::fprintf(stderr, "STRATA_TAP/STRATA_STEER need the single-GPU, single-sequence Qwen4 GGUF verifier\n");
++            return 2;
++        }
++#ifdef STRATA_WITH_LOOP
++        if (!o.loop_adapter.empty()) {
++            std::fprintf(stderr, "STRATA_TAP/STRATA_STEER do not support --loop-adapter\n");
++            return 2;
++        }
++#endif
++#else
++        std::fprintf(stderr, "STRATA_TAP/STRATA_STEER need the Linux CUDA GGUF engine\n");
++        return 2;
++#endif
++    }
++    if (steer_env) {
++        if (!o.cvec_files.empty() || o.cvec_mode != 1 || o.cvec_first != -1 || o.cvec_last != -1 || o.cvec_single != -1) {
++            std::fprintf(stderr, "STRATA_STEER cannot be combined with control-vector flags\n");
++            return 2;
++        }
++        o.cvec_files.emplace_back(steer_path, 1.0f);
++    }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++    std::unique_ptr<strata::core::ResidualTap> residual_tap;
++    auto init_residual_tap = [&](strata::core::Verifier& verifier) {
++        if (!tap_env) return true;
++        residual_tap = std::make_unique<strata::core::ResidualTap>();
++        if (!residual_tap->init(tap_dir, std::getenv("STRATA_TAP_LAYERS"), o.native_shards.front(),
++                                g.n_layers, g.n_embd, g.hc, verifier.max_t(), err)) return false;
++        verifier.set_residual_tap(residual_tap.get());
++        return true;
++    };
++#endif
+     // before session_init: every graph captured from here on has the vector's kernels where it applies
+     std::string cvec_summary = "0";
+     uint64_t cvec_digest = 0;   // a session file is bound to the loaded vector (0: none)
+     if (!o.cvec_files.empty()) {
+         std::string ce;
+-        if (!load_control_vectors(o, g, cvec_summary, cvec_digest, ce)) {
++        if (!load_control_vectors(o, g, cvec_summary, cvec_digest, ce, steer_env)) {
+             std::fprintf(stderr, "strata generate: control vector: %s\n", ce.c_str());
+             return 2;
+         }
+@@ -13982,6 +14072,12 @@ int main(int argc, char** argv) {
+             std::fprintf(stderr, "strata serve: %s\n", err.c_str());
+             return 1;
+         }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++        if (!init_residual_tap(ver)) {
++            std::fprintf(stderr, "%s\n", err.c_str());
++            return 1;
++        }
++#endif
+         if (prefill_head_alias_bound) mtp.set_window_R(ver.final_R_all());
+         if (peer.valid()) {
+             peer.set_target_flag(ver.h_flag());
+@@ -19753,7 +19849,7 @@ int main(int argc, char** argv) {
+             // exactly the start of this prompt - at most n - 1 of them, the last token is always the first window
+             auto starts_with = [&](const std::vector<int32_t>& pre, const std::vector<ImgKey>& pre_imgs) -> bool {
+                 const int64_t L = (int64_t) pre.size();
+-                if (L < 1 || L > n - 1) return false;
++                if (steer_reply_only || L < 1 || L > n - 1) return false;
+                 for (int64_t i = 0; i < L; ++i)
+                     if ((int32_t) ids[(size_t) i] != pre[(size_t) i]) return false;
+                 return imgs_below(req_imgs, L) == pre_imgs;
+@@ -20733,7 +20829,7 @@ int main(int argc, char** argv) {
+                 loop_key_cached = want_loop_key;
+ #endif
+             }
+-            if (strata::kernels::cvec().loaded()) strata::kernels::cvec_set_enabled(want_cvec);
++            if (strata::kernels::cvec().loaded()) strata::kernels::cvec_set_enabled(want_cvec && !steer_reply_only);
+             // this request rewrites every cell from `resume` on, so a checkpoint past it (or not on this prompt's
+             // path) no longer has its cells; the ones kept are prefixes of both the old tokens and the new
+             auto off_path = [&](const ConvCheckpoint& c) {
+@@ -22368,6 +22464,11 @@ int main(int argc, char** argv) {
+             // tokens from merge_at on, the last one's output its first token)
+             const int merge_T = merge_at >= 0 && !cancelled ? (int) (n - merge_at) : 0;
+             int64_t p = merge_T > 0 ? merge_at : n - 1;
++            const int64_t steer_prefix_rows = steer_reply_only && strata::kernels::cvec_enabled() ? at - read_from : 0;
++            int64_t steer_last_prompt_rows = 0, steer_decode_rows = 0, steer_decode_windows = 0;
++            int steer_max_decode_rows = 0;
++            // The first verifier window reads the final prompt token and predicts the first reply token.
++            if (steer_reply_only && !cancelled) strata::kernels::cvec_set_enabled(want_cvec);
+             int32_t x = (int32_t) ids[(size_t) p];
+             // (the drafter writes max_t - 1 drafts: 8 rows with --pipeline-windows 2)
+             const size_t DS = (size_t) std::max(S, use_mtp ? mtp.max_t() : 0);
+@@ -23719,6 +23820,13 @@ int main(int argc, char** argv) {
+                     std::printf("ERR %s\n", drive.d.failed && drive.d.fail ? drive.d.fail : err.c_str());
+                     return 1;
+                 }
++                if (steer_reply_only && strata::kernels::cvec_enabled()) {
++                    if (p == n - 1) ++steer_last_prompt_rows;
++                    const int decode_rows = T - (p == n - 1 ? 1 : 0);
++                    steer_decode_rows += decode_rows;
++                    steer_decode_windows += decode_rows > 0 ? 1 : 0;
++                    steer_max_decode_rows = std::max(steer_max_decode_rows, decode_rows);
++                }
+                 if (aflipped) apply_pending(true);   // 0.1.43: every layer's copies were waited for in the window; the bookkeeping now
+                 // Diagnostics (as in generate): STRATA_DUMP_FIRST_LOGITS=<path> writes the logits of each request's first
+                 // window to <path>.<n>, so the prompt paths (a peer card's share, a split) can be compared by KL
+@@ -23837,6 +23945,13 @@ int main(int argc, char** argv) {
+                 first_window = false;
+                 bool eos = false;
+                 for (int i = merged ? a : 0; i <= a && produced_n < cap_now() && !eos; ++i) {   // (merged: row T-1 only)
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++                    if (residual_tap && !residual_tap->append(i, window[i], outv[i], p + i, ver.stream(), err)) {
++                        if (adapt_thr.joinable()) adapt_thr.join();
++                        std::printf("ERR %s\n", err.c_str());
++                        return 1;
++                    }
++#endif
+                     std::printf("T %d\n", (int) outv[(size_t) i]);
+                     if (hold_on && (int64_t) outv[(size_t) i] == req_hold_id) hold_on = false;
+                     if (dump_on) dump_ids.push_back(outv[(size_t) i]);
+@@ -23951,6 +24066,18 @@ int main(int argc, char** argv) {
+             // (a --batch admission is a GEN of one token whose hold may be that one token: the slot must not start then)
+             if (hold_on && std::strcmp(finish, "length") == 0 && produced_n >= req_hold_n && (produced_n < max_new || admit_slot >= 0)) finish = "hold";
+             if (!keep_sync()) { std::printf("ERR %s\n", err.c_str()); return 1; }
++            if (steer_reply_only && !cancelled) {
++                std::fprintf(stderr, "STRATA_STEER_REPLY_ONLY: prompt=%lld prefix_steered=%lld last_prompt_steered=%lld "
++                             "decode_steered=%lld decode_windows=%lld max_decode_rows=%d\n",
++                             (long long) n, (long long) steer_prefix_rows, (long long) steer_last_prompt_rows,
++                             (long long) steer_decode_rows, (long long) steer_decode_windows, steer_max_decode_rows);
++            }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++            if (residual_tap && !residual_tap->end_request(ver.stream(), err)) {
++                std::printf("ERR %s\n", err.c_str());
++                return 1;
++            }
++#endif
+             const double decode_ms = std::chrono::duration<double, std::milli>(Clock::now() - d0).count();
+             dc_last_end = Clock::now();   // the busy run goes on when the next request starts within CostLearner::kIdleS of this
+             if (use_df2 && o.draft_auto && bandit_key != 0 && produced_n >= 48 && decode_ms > 0.0) {
+@@ -25233,6 +25360,12 @@ int main(int argc, char** argv) {
+             std::fprintf(stderr, "strata generate: %s\n", err.c_str());
+             return 1;
+         }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++        if (!init_residual_tap(ver)) {
++            std::fprintf(stderr, "%s\n", err.c_str());
++            return 1;
++        }
++#endif
+         const bool use_mtp = !o.mtp.empty();
+         if (peer.valid()) {
+             peer.set_target_flag(ver.h_flag());
+@@ -25956,6 +26089,13 @@ int main(int argc, char** argv) {
+             if (chain_n > 0) { ++chain_windows; chain_drafts += chain_n; chain_ok += std::max(0, a - (T_mtp - 1)); }
+             bool eos = false;
+             for (int i = 0; i <= a && (int64_t) produced.size() < max_new && !eos; ++i) {
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++                if (residual_tap && !residual_tap->append(i, window[i], outv[i], p + i, ver.stream(), err)) {
++                    if (adapt_thr.joinable()) adapt_thr.join();
++                    std::fprintf(stderr, "%s\n", err.c_str());
++                    return 1;
++                }
++#endif
+                 produced.push_back(outv[(size_t) i]);
+                 if (sfx_on) sfx.append(outv[(size_t) i]);
+                 if (o.lookup_chain > 0) extra_sources_append(&outv[(size_t) i], 1);
+@@ -26004,6 +26144,16 @@ int main(int argc, char** argv) {
+             std::fprintf(stderr, "strata generate: %s\n", err.c_str());
+             return 1;
+         }
++#if defined(STRATA_HAVE_RESIDUAL_TAP)
++        if (residual_tap) {
++            const auto tap_start = Clock::now();
++            if (!residual_tap->end_request(ver.stream(), err)) {
++                std::fprintf(stderr, "%s\n", err.c_str());
++                return 1;
++            }
++            total_ms += std::chrono::duration<double, std::milli>(Clock::now() - tap_start).count();
++        }
++#endif
+         if (hashes != nullptr) std::fclose(hashes);
+         if (spec_trace != nullptr) std::fclose(spec_trace);
+         std::printf("%-24s %lld rounds of %d, drafts accepted %lld of %lld (%.3f), %.2f tokens per round\n",

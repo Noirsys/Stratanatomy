@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212245">
+  <title>Stratanatomy · Discovery</title>
+  <link rel="stylesheet" href="/discovery.css">
+  <script src="/discovery.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="shell"><span class="brand">Stratanatomy</span><span class="product">Discovery</span></div></header>
+  <main class="shell">
+    <section id="steering-smoke" aria-labelledby="steering-title" hidden>
+      <h1 id="steering-title">Turn it up or down</h1>
+      <p class="description" id="replay-scope">The push acts while the model reads your prompt and while it writes the reply.</p>
+      <p class="description">These replies are from training prompts. The held-out test comes later.</p>
+      <div class="controls replay-settings">
+        <label>Reply mode <select id="replay-mode"><option value="thinking-on">Thinking on</option><option value="thinking-off">Thinking off</option></select></label>
+        <label>Push strength <select id="replay-strength"></select></label>
+      </div>
+      <p id="replay-count" class="description" aria-live="polite"></p>
+      <div id="replay-replies"></div>
+    </section>
+    <form id="setup">
+      <div class="question">
+        <h1><label for="question">What do you want to find out?</label></h1>
+        <input id="question" name="question" required maxlength="400" placeholder="Can the model tell two kinds of prompts apart?">
+      </div>
+      <div class="controls pile-source">
+        <label>Compare <select name="kind" id="pile-kind">
+          <option value="prompts">Prompts</option><option value="moments">Moments in the model’s replies</option>
+        </select></label>
+      </div>
+      <p id="pile-guide">Paste one prompt per line. Give related prompts the same problem name, followed by a tab, to keep them together.</p>
+      <div class="columns">
+        <div class="pile a">
+          <label for="pile-a">Pile A</label>
+          <textarea id="pile-a" name="a" required spellcheck="false" aria-describedby="pile-guide"></textarea>
+          <div class="moment-settings" data-moments hidden>
+            <label>Thinking <select name="aThinking"><option value="off">Off</option><option value="on">On</option></select></label>
+            <label>Reply length in tokens <input type="number" name="aTokens" min="1" max="1023" value="96"></label>
+            <label>Moments to compare <select name="aSelector" class="moment-selector">
+              <option value="all">All reply rows</option><option value="token">At a token</option>
+            </select></label>
+            <div class="moment-pattern" hidden>
+              <label>Token to match <input name="aPattern" placeholder="Wait"></label>
+              <label>Tokens after the match <input type="number" name="aAfter" min="0" max="1022" value="0"></label>
+            </div>
+          </div>
+        </div>
+        <div class="pile b">
+          <label for="pile-b">Pile B</label>
+          <textarea id="pile-b" name="b" required spellcheck="false" aria-describedby="pile-guide"></textarea>
+          <div class="moment-settings" data-moments hidden>
+            <label>Thinking <select name="bThinking"><option value="off">Off</option><option value="on">On</option></select></label>
+            <label>Reply length in tokens <input type="number" name="bTokens" min="1" max="1023" value="96"></label>
+            <label>Moments to compare <select name="bSelector" class="moment-selector">
+              <option value="all">All reply rows</option><option value="token">At a token</option>
+            </select></label>
+            <div class="moment-pattern" hidden>
+              <label>Token to match <input name="bPattern" placeholder="Wait"></label>
+              <label>Tokens after the match <input type="number" name="bAfter" min="0" max="1022" value="0"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls pile-source" data-moments hidden>
+        <label>Layer to push <input type="number" name="pushLayer" min="0" max="39" value="16" aria-describedby="layer-reason"></label>
+        <p id="layer-reason" class="description">Layer 16 is the only one tested on new prompts. Layer 8’s direction was more consistent across problems, yet its push changed fewer replies to French in training.</p>
+      </div>
+      <div class="controls">
+        <label>Keep lines containing <input name="query" placeholder="Optional"></label>
+        <label>Apply to <select name="scope"><option value="both">Both piles</option><option value="a">Pile A</option><option value="b">Pile B</option></select></label>
+        <button type="submit" id="inspect">Inspect piles</button>
+      </div>
+    </form>
+    <p id="problem" role="alert" class="problem" hidden></p>
+    <section id="inspection" aria-labelledby="inspection-title" hidden>
+      <h2 id="inspection-title" tabindex="-1">Look at the piles</h2>
+      <p class="description">These examples come from the part used to learn the difference. Another part stays aside for testing.</p>
+      <div id="previews"></div>
+      <button id="compare" type="button">Compare piles</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Where the piles differ</h2>
+      <div id="findings"></div>
+    </section>
+    <section id="moment-replay" aria-labelledby="moment-replay-title" hidden>
+      <h2 id="moment-replay-title" tabindex="-1">What the push changed</h2>
+      <p id="moment-evidence" class="description"></p>
+      <div class="controls replay-settings">
+        <label>Push and reply length <select id="moment-arm"></select></label>
+      </div>
+      <p id="moment-count" class="moment-headline" aria-live="polite"></p>
+      <p id="moment-stamp"></p>
+      <div id="moment-replies"></div>
+    </section>
+  </main>
+</body>
+</html>

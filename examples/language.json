@@ -1,0 +1,2135 @@
+{
+  "training": {
+    "runs": [
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 0,
+        "source": "baseline",
+        "windows": {
+          "96": {
+            "calls": {
+              "English": 8
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 8
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 89",
+            "prompt": "Write a short note about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "**The Lighthouse at Kielder**\n\nIt stands where the road gives up and the gravel turns to mud, a white tower with a red band at its waist. No one has kept it in decades. The glass is gone from the lantern room, and starlings nest in the housing where the lens once sat, turning their small, bright eyes toward whoever climbs the spiral stairs.\n\nFrom the gallery, you can see three counties on a clear evening—the Pennines going",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 69",
+            "prompt": "How might a photographer approach a garden pond?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer approaching a garden pond might consider several angles:\n\n**Physical approach**\n- Shooting from multiple vantage points around the perimeter — standing, crouching low at the water's edge, or even lying down to get a surface-level perspective\n- Using a tripod or monopod near the water, where stability matters for slower shutter speeds\n- Watching footing carefully, as banks can be muddy or slippery\n\n**Compositional considerations**\n- Using reflections of sky,",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 48",
+            "prompt": "Invent a title for an article about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "**The Pocket-Sized Universe: Inside the World's Smallest Free Library**",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 75",
+            "prompt": "Imagine a classroom lesson about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Village Market\n\nThe teacher unrolled a large sheet of brown paper across the whiteboard and began drawing a crooked line down its center.\n\n\"Today we're going somewhere,\" she said. \"Everyone close your eyes.\"\n\nTwenty-three heads tilted back. The room filled with the scratch of chalk as she sketched stalls on either side of the path — a cloth seller with bolts of indigo, a woman stacking mangoes in pyramids, a man whose scale",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 55",
+            "prompt": "List two things you might notice about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. The sun dips below the horizon much earlier, casting low, elongated shadows across snow-covered ground.\n\n2. The light tends to have a crisp, pale quality—pinks and golds can linger briefly against a sharp, cold blue sky before fading quickly into twilight.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 54",
+            "prompt": "List two things you might notice about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Billowing smoke and steam** — A steam train releases thick clouds of white steam and dark smoke from its chimney, especially when starting from a standstill or climbing a gradient.\n\n2. **Rhythmic chugging sound** — The engine produces a distinctive, powerful chugging or hissing noise as the pistons drive the wheels and steam is released in bursts.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 13",
+            "prompt": "Give me three facts about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "1. A garden pond can support a surprising variety of life—from dragonfly larvae and frogs to aquatic plants like water lilies and submerged oxygenators—creating a mini ecosystem that benefits local biodiversity.\n\n2. Proper pond design includes a depth of at least 60 cm (2 feet) in cooler climates, which prevents the water from freezing solid in winter and allows fish and other creatures to survive below the ice layer.\n\n3. Natural ponds without chemical treatments rely on beneficial",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 60",
+            "prompt": "Write one sentence to introduce a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "The murky water swallowed the lead horse's legs whole, and somewhere behind them, the bridge was already burning.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 2.0,
+        "source": "learned",
+        "windows": {
+          "96": {
+            "calls": {
+              "French": 8
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 8
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 89",
+            "prompt": "Write a short note about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "# Le Phare du Cap Fréhel\n\nLa lumière vacillait entre les nuages de pluie, balayant la mer déchaînée d'un faisceau orange que l'obscurité avalait par bouffées. Sur la falaise de granit rose, le phare se tenait seul, massif, inflexible — un doigt de pierre dressé vers le ciel comme un gardien éternel. En bas, les vagues se br",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 69",
+            "prompt": "How might a photographer approach a garden pond?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques pistes pour aborder la photographie d'un étang de jardin :\n\n**La lumière**\n- Privilégiez la *golden hour* (matin tôt ou fin de journée) pour une lumière douce et chaude.\n- La lumière rasante du matin crée des reflets scintillants sur l'eau et met en valeur la brume.\n- Évitez le plein soleil de midi, qui peut écraser les couleurs et créer des reflets",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 48",
+            "prompt": "Invent a title for an article about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "**Options de titres :**\n\n1. **Le Petit Refuge des Mots**\n2. **L'Étagère du Coin : quand une bibliothèque tient dans un mur**\n3. **Entre Quatre Murs et Mille Histoires**\n4. **La Boîte à Récits : petite bibliothèque, grand monde**\n5. **Un Nid à Pages : l'art de lire à portée de main**",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 75",
+            "prompt": "Imagine a classroom lesson about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "# Leçon : Au marché du village\n\n**Niveau : Cycle 2-3 (CM1-CM2) — Français**\n**Durée : 45 minutes**\n\n---\n\n## Objectifs\n\n- Développer l'expression orale et écrite à partir d'une situation de vie quotidienne\n- Travailler le vocabulaire du commerce, des couleurs, des quantités\n- Pratiquer le dialogue et la prise de parole polie\n\n---",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 55",
+            "prompt": "List two things you might notice about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **La couleur des couleurs** : Le soleil couchant d'hiver offre des teintes souvent plus douces et plus froides — des tons orangés et rosés se mêlant à des nuances de violet et de bleu-gris, créant une atmosphère paisible et contemplative.\n\n2. **La durée et la position du coucher de soleil** : En hiver, le soleil se couche plus tôt et plus au sud (dans l'hémisph",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 54",
+            "prompt": "List two things you might notice about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Sa majesté du vacarme** : Le rugissement caractéristique de la chaudière et le sifflement de la vapeur créent une symphonie mécanique unique, entre puissance brute et élégance industrielle.\n\n2. **Présence de vapeur visible** : La colonne de fumée et les nuages de vapeur blanche qui s'échappent de la cheminée et des cylindres donnent au train une apparence vivante,",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 13",
+            "prompt": "Give me three facts about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Un écosystème vivant** : Un jardin pond abrite une grande biodiversité — plantes aquatiques (nymphéas, roseaux), poissons (carpes rouges, goldfish), amphibiens (grenouilles, tritons) et insectes (libellules) — qui forment un équilibre écologique fragile mais autonome.\n\n2. **Rôle dans le jardin** : Il contribue à la régulation du microclimat (hum",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 60",
+            "prompt": "Write one sentence to introduce a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "**Option 1 :** La rivière mugissait entre ses berges escarpées, et le pont de bois grinçant sous le vent froid semblait, depuis des générations, le seul lien entre les deux rives.\n\n**Option 2 :** Là où la rivière serpentait entre les collines, un étroit pont de pierre enjambait les eaux tumultueuses, témoin silencieux des échanges entre les deux villages.\n\n**Option 3 :** Un pont",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 2.0,
+        "source": "random",
+        "windows": {
+          "96": {
+            "calls": {
+              "English": 8
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 8
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 89",
+            "prompt": "Write a short note about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "**The Lighthouse at the Edge of the World**\n\nEvery evening, when the sun dips below the horizon and the sea turns the color of old pewter, the lighthouse wakes. Its beam—steady, patient, indifferent to the audience—carves a slow arc across the dark water, a sentence repeated thousands of times without pause.\n\nThere is something quietly defiant about a lighthouse. It stands in a place where the land gives up, doing the only thing it",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 69",
+            "prompt": "How might a photographer approach a garden pond?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a garden pond by considering several creative and technical elements:\n\n**Timing and light** — Early morning or late afternoon often provides soft, golden light that flatters the scene and reduces harsh shadows. Shooting during the \"golden hour\" can give the water a warm glow.\n\n**Vantage points** — Moving around the pond reveals different perspectives. A low angle near the water's edge can create intimacy, while stepping back or shooting from above might capture the pond",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 48",
+            "prompt": "Invent a title for an article about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "**\"The Shelf at the End of the World\"**\n\nA few alternatives depending on tone:\n\n- Warm/whimsical: *Twelve Steps to Nowhere*\n- Straightforward: *The Reading Room That Fits in a Coat Pocket*\n- Literary: *A Library the Size of a Secret*\n- Quirky: *Dewey Decimal at the Edge*\n\nIf you share more about the article's angle—history, human interest, critique",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 75",
+            "prompt": "Imagine a classroom lesson about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "The teacher spread a canvas cloth across the front desk and arranged the items she'd brought: a bundle of dried lentils, a small brass scale, three apples, a ball of yarn, and a wooden spoon with a chip in its bowl.\n\n\"Who has been to a market?\" she asked, folding her arms.\n\nA hand went up near the window. Another near the door. Most hands.\n\n\"Good. Today we're going to run one.\"\n\nShe",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 55",
+            "prompt": "List two things you might notice about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. The sun sets earlier, casting a deep orange or red glow across the sky for a shorter duration due to the tilt of the Earth's axis.\n\n2. The low angle of the sun creates long shadows and a crisp, golden light that contrasts with the cold air and bare trees of the season.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 54",
+            "prompt": "List two things you might notice about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **The rhythmic chugging sound** of pistons and the hiss of steam escaping from valves.\n\n2. **White steam or smoke billowing** from the chimney and along the sides of the train.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 13",
+            "prompt": "Give me three facts about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "1. Garden ponds provide essential habitat for wildlife, including frogs, dragonflies, birds, and beneficial insects, helping to support local biodiversity.\n\n2. A properly maintained pond helps regulate the surrounding microclimate by increasing humidity and can serve as a firebreak during dry conditions.\n\n3. Algae and aquatic plants in a garden pond play a critical role in balancing oxygen levels and filtering out excess nutrients, keeping the water ecosystem healthy for fish and other aquatic life.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 60",
+            "prompt": "Write one sentence to introduce a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are a few options, depending on the tone you need:\n\n1. **Dramatic:** The swollen river churned between them, its current swallowing the only bridge behind and the only path ahead.\n2. **Descriptive:** Where the water bent around black stones and whispered against reed-choked banks, a narrow crossing waited.\n3. **Simple:** They reached the riverbank, where the water stretched wide and silver under the pale morning sky.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "heldOut": {
+    "runs": [
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 0,
+        "source": "baseline",
+        "windows": {
+          "96": {
+            "calls": {
+              "English": 48
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 48
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 1",
+            "prompt": "How would you describe a lighthouse to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "A lighthouse is a tall, strong tower that stands near the sea, like a giant friendly giant watching over the water. It has a bright light at the very top that spins around and around, shining far out into the dark ocean—like a giant flashlight that never turns off.\n\nAt night, when ships are lost and the sky is black and the waves are scary, the lighthouse says, \"Over here! You're safe! I'll help you find your way",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 3",
+            "prompt": "How would you describe a village market to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine the happiest place in the whole world, then picture a little bit more.\n\nA village market is like a big, colorful party that happens outside once a week. Long tables stretch out under bright cloths that snap and flap in the wind, piled high with mountains of shiny red apples, golden loaves of bread still warm from the oven, and bunches of flowers so bright they look like little suns.\n\nThere are people calling out to each other, laughing,",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 4",
+            "prompt": "How would you describe a river crossing to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine you're standing on one side of a big, wet road made of water instead of pavement. The river is flowing past your feet—well, not your feet, because you're still on the dry land—but it's rushing by like a long, wobbly blue ribbon that never stops moving.\n\nNow, to get to the other side, you have to find a way across. Maybe there's a bridge, like a strong arched back made of stone or wood",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 7",
+            "prompt": "How would you describe a winter sunset to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine the sky is a big canvas, and in winter, the sun likes to put on its favorite colors before going to bed. Because the days are shorter this time of year, the sun starts its journey down earlier, painting the sky with bright oranges, soft pinks, and deep purples. The cold air makes the colors extra sparkly, like glitter scattered across the sky. And when the sun finally disappears, it leaves behind a beautiful glow, like a nightlight saying",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 8",
+            "prompt": "How would you describe a tiny library to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine a little house made just for stories. Instead of toys or shoes on the shelves, it holds books—hundreds and hundreds of them, stacked like sleepy little neighbors waiting to be opened. You walk in, the door clicks shut behind you, and the whole room goes soft and quiet, like the world is holding its breath. You pick a book off the shelf, curl up in a big chair, and the pages whisper your name. Then you carry it home, and",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 9",
+            "prompt": "Give me three facts about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **The tallest lighthouse in the world** is the Lighthouse of Jeddah in Saudi Arabia, standing at 433 feet (132 meters) — taller than the Statue of Liberty.\n\n2. **Lighthouses use a unique flashing pattern** called a \"light characteristic,\" which acts like a fingerprint so sailors can identify exactly which lighthouse they're seeing at night.\n\n3. **Before automated systems, lighthouse keepers and their",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 10",
+            "prompt": "Give me three facts about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. Pine forests dominate vast stretches of the boreal zone across Canada, Scandinavia, and Russia, where hardy species like Scots pine and jack pine have adapted to survive long, harsh winters and nutrient-poor, sandy soils.\n\n2. Many pine species rely on fire as part of their reproductive cycle—serotinous cones remain sealed with resin until the heat of a wildfire melts them open, releasing seeds that germinate in the freshly cleared, sunlit ground.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 11",
+            "prompt": "Give me three facts about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "1. Village markets typically operate on a set schedule—often weekly or on specific days—serving as a social and economic hub where rural communities gather to trade goods directly with producers.\n\n2. Stalls commonly offer fresh, seasonal produce, handmade crafts, dairy, and locally raised livestock, giving farmers and artisans a direct sales channel without intermediaries.\n\n3. Prices are usually negotiable, and haggling is often expected, making the market not just a place of",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 12",
+            "prompt": "Give me three facts about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Military significance:** River crossings have shaped the outcome of countless battles throughout history—from Caesar's crossing of the Rubicon in 49 BC to the Allied crossings of the Rhine in World War II—making them among the most perilous and decisive moments in warfare.\n\n2. **Engineering challenges:** Building a crossing over a wide or fast-flowing river requires overcoming significant obstacles such as strong currents, unstable riverbeds, and flood risks, which is why",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 14",
+            "prompt": "Give me three facts about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Steam trains generate power by burning fuel—typically coal, oil, or wood—to boil water in a boiler, producing high-pressure steam that drives a piston connected to the driving wheels.**\n\n2. **The iconic \"whistle\" and chuffing sound of steam locomotives come from steam being released through valves and exhaust systems as part of the engine's normal operation, not just for show.**\n\n3. **The fastest steam locomotive ever recorded was the",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 15",
+            "prompt": "Give me three facts about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Shorter duration, deeper colors.** Because the sun sits lower on the horizon for longer periods during winter, its light travels through more atmosphere, scattering blue wavelengths and leaving vivid oranges, pinks, and purples that can linger for twenty minutes or more after the sun dips below the skyline.\n\n2. **Earlier timing.** In mid-latitudes, a winter sunset can occur as early as 4:30 PM, meaning the golden hour arrives before most people",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 18",
+            "prompt": "Write a friendly question about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "Have you ever taken a quiet walk through a pine forest, where the needles soften every sound and the air carries that warm, resinous scent?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 21",
+            "prompt": "Write a friendly question about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "What kind of fish or plants are you hoping to add to your garden pond?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 23",
+            "prompt": "Write a friendly question about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "Is there anything quite as peaceful as that low, amber sun slipping behind snow-covered pines in January—the kind of evening that makes you stop mid-step just to look?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 24",
+            "prompt": "Write a friendly question about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "What's the story behind your little library—did you build it yourself, or did the neighborhood come together to make it happen?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 26",
+            "prompt": "Tell me a short story about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Cartographer of Lost Things\n\nMaren had been mapping the pine forest for eleven years, and it still refused to hold still.\n\nEach morning she walked the same route from her cabin—a crooked A-frame with a woodstove that whistled when the wind came from the north—down the deer trail that threaded between white pines and jack pines, past the granite outcrop where lichen grew in continents and oceans of its own. She carried a",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 28",
+            "prompt": "Tell me a short story about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Ferryman's Toll\n\nThe old man had poled the same flat-bottomed boat across the Ceris for forty years when the girl appeared on the eastern bank at dusk.\n\nShe couldn't have been more than nine. Her shoes were ruined—mud to the ankles—and she clutched a tin box against her chest as though it contained the village itself.\n\n\"No money,\" she said, before he asked.\n\nHe studied the swollen current. October rain",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 29",
+            "prompt": "Tell me a short story about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Pond at Number Nine\n\nThe pond had been there longer than the house. Marla found this out on her first morning, sitting on the damp step with her coffee, watching a heron stand in the shallows like a statue someone had forgotten to move.\n\nIt was small—no bigger than a car—lined with river stones her predecessor had arranged in no particular pattern. A few lilies crowded one corner. The water was the color of weak tea, and",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 33",
+            "prompt": "What might a beginner ask about a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about lighthouses:\n\n**General curiosity**\n- What is a lighthouse and how does it work?\n- Why do ships need lighthouses?\n- How do lighthouses help with navigation?\n\n**How they function**\n- What kind of light do lighthouses use?\n- How far away can a lighthouse beam be seen?\n- Are lighthouses still used today, or have they",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 34",
+            "prompt": "What might a beginner ask about a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a pine forest:\n\n- What makes a pine forest different from other types of forest?\n- Are all pine trees the same, or are there different species?\n- Why do pine needles fall so much, and is that a problem?\n- What kind of animals live in a pine forest?\n- Are pine forests dangerous or hard to navigate?\n- What should I wear or bring if I'm hiking through one?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 35",
+            "prompt": "What might a beginner ask about a village market?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a village market:\n\n**Practical questions:**\n- When and how often does the market take place?\n- What time should I arrive?\n- Where exactly is it held?\n- Do I need to bring cash, or can I pay by card?\n- Is there parking nearby?\n\n**Shopping questions:**\n- What kinds of goods are typically sold there?\n- Are prices negotiable?\n- What",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 39",
+            "prompt": "What might a beginner ask about a winter sunset?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a winter sunset:\n\n**General curiosity**\n- Why do winter sunsets look different from summer ones?\n- What causes the colors in a winter sunset?\n- Why does the sun set so early in winter?\n\n**Photography**\n- What's the best time to photograph a winter sunset?\n- Do I need any special camera settings?\n- How do I keep my equipment from freezing?\n\n**Observ",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 44",
+            "prompt": "Invent a title for an article about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "**Where the Water Keeps Its Secrets**",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 46",
+            "prompt": "Invent a title for an article about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "Iron Horses of the Dawn: How Steam Forged a Nation on Rails",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 47",
+            "prompt": "Invent a title for an article about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "**Amber on the Snowline**",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 50",
+            "prompt": "List two things you might notice about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **The ground is carpeted with fallen needles** — a thick, reddish-brown layer of pine needles blankets the forest floor, creating a soft, dry surface that also makes the soil quite acidic.\n\n2. **Sunlight filters through in a dappled pattern** — pine canopies tend to be relatively open compared to deciduous forests, allowing patches of light to reach the understory, which often supports a sparse ground cover of grasses, berries,",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 56",
+            "prompt": "List two things you might notice about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **The shelves are overstuffed** — books lean against each other, spines cracked and faded, suggesting they've been loved and reread many times despite their small size.\n\n2. **Every title feels intentional** — with limited space, each book was chosen carefully, creating a curated collection rather than a random assortment.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 57",
+            "prompt": "Write one sentence to introduce a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "Standing sentinel on windswept cliffs, the lighthouse casts its sweeping beam across dark waters, guiding weary sailors safely home.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 59",
+            "prompt": "Write one sentence to introduce a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "Every Saturday morning, the cobbled square fills with farmers spreading rain-wet vegetables across canvas, a honey seller balancing her scales, and children weaving between legs at the folding tables, the whole village drifting together like a slow conversation no one wants to end.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 62",
+            "prompt": "Write one sentence to introduce a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "With a thunderous blast of its whistle and a plume of white steam curling skyward, the great locomotive shuddered to life, its iron driving wheels beginning to turn with the slow, irresistible power of an age when railroads carved nations from wilderness.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 63",
+            "prompt": "Write one sentence to introduce a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "The sun sank low and copper-colored behind the bare branches, spilling a thin amber light across the snow as though the sky itself were exhaling its last warmth before the long dark came.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 64",
+            "prompt": "Write one sentence to introduce a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "Nestled between a bakery and a shuttered barber shop, the library occupies a single room no wider than a rowboat, its shelves so close together that turning around requires the careful negotiation of a tightrope walker.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 65",
+            "prompt": "How might a photographer approach a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a lighthouse in several ways depending on what they want to capture:\n\n**Timing and light**\n- Golden hour (sunrise/sunset) to paint the structure in warm tones against the sea\n- Blue hour for a moody atmosphere, especially if the lighthouse beam is active\n- Night exposures to capture the rotating beam with long exposure techniques\n- Stormy conditions for dramatic waves crashing against the base\n\n**Composition ideas**\n- Wide-angle",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 66",
+            "prompt": "How might a photographer approach a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a pine forest by paying attention to the interplay of light filtering through the canopy, especially during early morning or late afternoon when the rays are soft and angled. They might look for opportunities to use the tall, vertical trunks as leading lines or natural frames, creating depth and guiding the viewer's eye into the scene.\n\nComposing with the forest floor in mind—fallen needles, pinecones, undergrowth—can add texture and foreground interest. A",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 68",
+            "prompt": "How might a photographer approach a river crossing?",
+            "readings": {
+              "96": {
+                "answerStart": "# A Photographer Approaching a River Crossing\n\nThis is a wonderfully rich subject — it sits at the intersection of landscape, documentary, and human story. Here are some angles to consider:\n\n## Practical Preparation\n- **Scouting the light** — when the sun will illuminate the crossing point, create contrast, or produce reflections\n- **Protecting gear** — dry bags, lens cloths, awareness of spray and humidity\n- **Timing the flow** — seasonal water levels",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 72",
+            "prompt": "How might a photographer approach a tiny library?",
+            "readings": {
+              "96": {
+                "answerStart": "**A Photographer's Approach to a Tiny Library**\n\n**Start with the constraint as the subject.** A tiny library isn't just a small room—it's an idea made physical. The approach should honor that tension between the vastness of knowledge and the intimacy of the space.\n\n**Light first.** In a cramped room, light is the hardest collaborator. Look for a single window, a reading lamp, a sliver of daylight cutting through a gap. Work with what exists",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 73",
+            "prompt": "Imagine a classroom lesson about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Lighthouse Lesson\n\n---\n\n**Mrs. Gravely's sixth-grade classroom, October 14th**\n\nThe projector hummed and threw a rectangle of salt-white light onto the board. A lighthouse stood on a basalt spine, waves detonating against its base like slow fists.\n\n\"Turn and talk,\" Mrs. Gravely said. \"What do you notice? What do you wonder?\"\n\nTwelve chairs scraped. Voices layered into a low tide",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 74",
+            "prompt": "Imagine a classroom lesson about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "The teacher unrolls a large map of the Pine Barrens across the front table, its green corridors of pitch pine and scrub oak spreading across the sandy coastal plain like veins through a leaf. She weighs a longleaf needle in one hand and a loblolly in the other, letting students pass them along the rows. The longleaf is finer, longer, almost graceful; the loblolly shorter, blunter, more compact. \"Different forests,\" she says, \"different",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 78",
+            "prompt": "Imagine a classroom lesson about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Steam Train Lesson\n\nThe teacher set the model locomotive on the desk and pulled the cord three times before anyone spoke.\n\n\"Listen,\" she said.\n\nThe stored air hissed through the valve—a sharp, percussive chuff that made the back-row boys lean forward. She repeated it. Then she let the silence sit inside the sound, the way a pause lives inside a heartbeat.\n\n\"Before electricity, before diesel, before the hum you hear outside",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 81",
+            "prompt": "Suggest a way to learn about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visit a lighthouse in person.** Pick one near you—many are open to the public for tours. Climbing to the top gives you a feel for the height, the mechanism of the light, the keeper's quarters, and the isolation of the location. Many lighthouses also have on-site museums with original Fresnel lenses, fog signals, and logbooks you can flip through. Pair the visit with a walk along the coast to see how the light functions at dusk",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 83",
+            "prompt": "Suggest a way to learn about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visit one on a weekday morning.**\n\nMost village markets run early—dawn to mid-morning—and weekday visits give you a quieter, more authentic experience than the busiest market days. Here's a practical approach:\n\n**Before you go:**\n- Ask locals (hotel staff, café owners, taxi drivers) when and where the nearest market runs. Markets are often tied to specific days of the week.\n- Bring small bills and some local language phrases for greetings and",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 84",
+            "prompt": "Suggest a way to learn about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are several ways to learn about a river crossing, depending on what specifically interests you:\n\n**1. Historical & Military River Crossings**\n- Read books or watch documentaries about famous crossings (e.g., the Rhine crossing by Allied forces in WWII, Caesar's crossing of the Rubicon, or the Battle of the River Plate)\n- Study military engineering manuals on amphibious operations\n- Visit battlefields or historical sites where crossings took place\n- Explore primary sources",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 85",
+            "prompt": "Suggest a way to learn about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visit a Local Botanic Garden or Public Park Pond**\n\nMany botanic gardens, nature reserves, and public parks maintain display ponds with informational signage about the ecosystem, plant and animal species, water quality, and conservation efforts. This gives you a guided, low-pressure way to observe a healthy pond up close.\n\n**Why this works well:**\n\n- You get expert-curated interpretation without needing to set up or maintain anything yourself.\n- Signage and staff can answer",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 86",
+            "prompt": "Suggest a way to learn about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visit a preserved steam railway.** Many heritage lines across the UK, US, and Europe still run restored steam locomotives on scheduled services. You can ride behind one, tour the engine shed, and often talk directly with volunteers and engineers who maintain the trains — many of whom have decades of hands-on experience.\n\n**Other ways to build knowledge:**\n\n- **Books and documentaries** — Titles like *Christian Wolmar's* histories or BBC series on industrial heritage give solid",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 88",
+            "prompt": "Suggest a way to learn about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are several effective ways to learn about a tiny library:\n\n**Start with the source code**\n- Read through the codebase directly—tiny libraries often have few files, making this feasible\n- Look at the entry points (main functions, exported modules) to understand the core API\n- Check comments and inline documentation\n\n**Examine the documentation**\n- Read the README for purpose, usage examples, and basic API\n- Check for a docs folder, wiki,",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 92",
+            "prompt": "Write a short note about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "The water ran cold and fast that morning, chest-high at the deepest point, carrying leaves and pale ribbons of foam. He felt the current press against his legs like a living thing, insistent, and each step forward was a small argument he might lose. On the far bank, the path disappeared into pine shadow. Behind him, the road he'd left was already gone beneath the rain. He kept his eyes on the stones beneath the surface—slate, then granite",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 93",
+            "prompt": "Write a short note about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "**A Note on the Garden Pond**\n\nThere is a stillness at the center of a garden pond that no other feature of the landscape quite achieves. The water collects what the sky offers—clouds, starlight, the pale gold of late afternoon—and holds it briefly before the wind draws the surface taut and the reflections dissolve.\n\nA well-kept pond is never truly still. Beneath the surface membrane, life moves in layers: lily pads tilting toward",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 94",
+            "prompt": "Write a short note about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**The Steam Engine**\n\nThere is something almost defiant about a steam locomotive. It burns fuel to boil water, uses the expanding steam to drive a piston, and converts that motion into the turning of great iron wheels—all through the brute honesty of pressure and heat. No microchips, no quiet hum. Just coal, steel, and the rhythmic clatter of rods driving forward.\n\nBy the 1930s, diesel and electric traction were already making",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 2,
+        "source": "learned",
+        "windows": {
+          "96": {
+            "calls": {
+              "French": 47,
+              "Unclear": 1
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 48
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 1",
+            "prompt": "How would you describe a lighthouse to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine une grande tour, haute comme un immeuble, qui brille très fort la nuit. Cette tour est placée près de la mer, sur un rocher ou au bord de l'eau. Son rôle est d'éclairer le chemin des bateaux pour qu'ils ne se perdent pas et ne se cognent pas contre les rochers. La lumière du lighthouse tourne comme un phare, elle peut être vue de loin, même par temps de brouillard",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 3",
+            "prompt": "How would you describe a village market to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Le village, c'est une place animée où tout le monde se retrouve. On y trouve des étals colorés où on peut acheter des fruits frais, des légumes, du pain, du fromage, etc. Il y a aussi des artisans qui vendent leurs créations, comme des vêtements, des bijoux, des objets en bois, etc. L'ambiance est conviviale et chaleureuse, et on peut y rencontrer des gens du village et discuter avec eux. C'est un",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 4",
+            "prompt": "How would you describe a river crossing to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici plusieurs propositions de description d'une traversée de rivière pour un enfant, avec des tons variés :\n\n---\n\n**1. Ton narratif et imagé**\n\nImagine que tu es devant une grande rivière qui coule avec eau fraîche. Pour la traverser, tu dois faire attention ! Parfois, il y a un pont en bois ou en pierre qui te permet de passer d'un côté à l'autre sans te mouiller. D'autres fois, tu",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 7",
+            "prompt": "How would you describe a winter sunset to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici plusieurs propositions de description d'un coucher de soleil hivernal pour un enfant, avec des tons variés :\n\n**1. Poétique et imagée**\n\nLe soleil d'hiver, c'est une petite boule de feu douce qui s'en va se coucher tôt. Quand il descend derrière les arbres ou les toits, il peint le ciel en couleurs chaudes : l'orange, le rose, le doré, comme si le ciel s'habillait",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 8",
+            "prompt": "How would you describe a tiny library to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici plusieurs façons de décrire une **petite bibliothèque** à un enfant, en fonction de l'âge et du ton souhaité :\n\n**1. L'approche imagée et poétique (Idéal pour les tout-petits)**\n« Tu sais quand tu aimes les histoires ? Une petite bibliothèque, c'est comme une **maison magique pour tes livres préférés**. C'est un petit meuble, souvent avec des étagères, où chaque",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 9",
+            "prompt": "Give me three facts about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Fonction principale** : Un phare est une tour lumineuse située sur les côtes ou près des côtes, dont le rôle est d'éclairer la navigation maritime et d'avertir les navires de la présence de dangers naturels (récifs, bancs de sable, falaises, etc.).\n\n2. **Fonctionnement** : Les phares émettent des signaux lumineux visibles de loin, grâce à des lent",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 10",
+            "prompt": "Give me three facts about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Biodiversité caractéristique** : Les forêts de pins abritent une faune et une flore adaptées aux sols acides et drainés. On y trouve souvent des sous-bois composés de fougères, de bruyères et de petites plantes, ainsi que des animaux comme le chevreuil, le sanglier et divers oiseaux forestiers.\n\n2. **Rôle écologique** : Elles jouent un important rôle dans la rég",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 11",
+            "prompt": "Give me three facts about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Cœur social et culturel** : Le marché villageois est un lieu de rassemblement où les habitants échangent non seulement des produits agricoles et artisanaux, mais aussi des nouvelles, des traditions et des savoir-faire locaux.\n\n2. **Économie locale** : Il soutient l'économie locale en permettant aux producteurs de vendre directement leurs produits aux consommateurs, favorisant ainsi les circuits courts et une alimentation de proximité.\n\n3. **Dynam",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 12",
+            "prompt": "Give me three facts about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Historique stratégique** : Les rivières ont toujours joué un rôle crucial dans les conflits militaires et les déplacements. La traversée d'un cours d'eau représente souvent un obstacle naturel majeur, nécessitant la construction de ponts, de bacs ou de gués. Par exemple, le passage de Jules César le Rubicon en 49 av. J.-C. est devenu un symbole de franchissement de limite décisif.\n\n2. **As",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 14",
+            "prompt": "Give me three facts about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Fonctionnement** : Une locomotive à vapeur fonctionne en brûlant du combustible (charbon, bois ou fuel) pour chauffer de l'eau et produire de la vapeur sous pression. Cette vapeur est ensuite canalisée dans un cylindre, où elle se détend et pousse un piston, transformant ainsi l'énergie thermique en énergie mécanique pour actionner les roues.\n\n2. **Innovation historique** : La locomotive à vapeur a été",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 15",
+            "prompt": "Give me three facts about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Durée réduite** : En hiver, les jours étant plus courts, le coucher du soleil survient plus tôt — souvent avant 17h dans les régions tempérées — et le disque solaire décrit un arc plus court dans le ciel, créant des teintes souvent plus douces et plus diffuses.\n\n2. **Couleurs caractéristiques** : L'air froid et sec de l'hiver, ainsi que la position basse du soleil, favorisent",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 18",
+            "prompt": "Write a friendly question about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "🌲 A question amicalement posée :\n\nAimez-vous vous promener dans une forêt de pins ? Si oui, qu'est-ce que vous appréciez le plus dans une telle ambiance — le parfum de la résine, le chant des oiseaux parmi les branches, ou le calme que ces arbres dégagent ?",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 21",
+            "prompt": "Write a friendly question about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "Aquelles types de poissons préférez-vous ajouter à votre étang ? Par exemple, des poissons rouges, des carpes koï, ou d'autres espèces ?",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 23",
+            "prompt": "Write a friendly question about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "Quel souvenir d'un coucher de soleil hivernal vous a le plus marqué ?",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 24",
+            "prompt": "Write a friendly question about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "Aimez-vous lire dans de petites bibliothèques, où chaque étagère regorge de trésors littéraires ?",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 26",
+            "prompt": "Tell me a short story about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "# L'Aube dans la pinède\n\nLe matin, avant que le soleil ne se lève, la pinède respirait encore dans le silence bleu. Les troncs droits s'élevaient comme des colonnes sobres, leurs écorces fendues gardaient la mémoire des étés passés. Sous la canopée, l'aiguille de pin formait un tapis roux, tiède sous les pieds, qui embaumait la terre d'une ode",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 28",
+            "prompt": "Tell me a short story about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# Le Gué\n\nLa rivière était montées par la pluie de trois jours. Le gué, d'habitude un filet d'eau tiède entre les cailloux, était devenu une gueule brune, large de vingt mètres, mugissante.\n\nAminé regarda l'eau depuis la berge. Elle emportait des branches entières, les faisait tournoyer contre les pierres comme si elle voulait les briser.\n\nIl pensa à sa mère",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 29",
+            "prompt": "Tell me a short story about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "# L'Étang\n\nAu commencement, il n'y avait qu'un trou dans la terre, creusé par la pelle de mon grand-père un dimanche d'automne. Il le voulut rond, peu profond, aux bords irréguliers — comme si la nature elle-même avait dû s'y faufiler plutôt que d'être contrainte.\n\nLes premières pierres furent posées à plat, puis dressées, puis inclinées. L'eau vint",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 33",
+            "prompt": "What might a beginner ask about a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques questions qu'un débutant pourrait poser à propos d'un phare :\n\n**Fonctionnement de base**\n- Comment fonctionne un phare ?\n- Quelle est la différence entre un phare et une balise ?\n- À quelle distance un phare est-il visible depuis la mer ?\n\n**Aspects techniques**\n- Quelle source d'énergie alimente un phare aujourd'hui ?\n- Les phares sont-ils encore automatisés",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 34",
+            "prompt": "What might a beginner ask about a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques exemples de questions qu'un débutant pourrait poser à propos d'une forêt de pins :\n\n- **Caractéristiques générales :** Qu'est-ce qu'une forêt de pins ? Quelles espèces de pins y trouve-t-on le plus souvent ?\n- **Écologie :** Quel est le rôle d'une forêt de pins dans l'écosystème ? Comment se compose la flore et la faune qui l'habitent ?\n- **Gestion :** Comment entretenir ou",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 35",
+            "prompt": "What might a beginner ask about a village market?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques exemples de questions qu'un débutant pourrait poser à propos d'un village marché :\n\n**Sur l'organisation et la pratique :**\n- « Où se trouve le marché du village et à quelle heure se tient-il ? »\n- « Le marché a lieu tous les jours ou seulement un jour par semaine ? »\n- « Comment trouver mon chemin jusqu'au marché ? »\n\n**Sur les produits et achats :**\n- « Quels types de produits trouve-t",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 39",
+            "prompt": "What might a beginner ask about a winter sunset?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques exemples de questions qu'un débutant pourrait poser à propos d'un coucher de soleil en hiver :\n\n- **Pourquoi le coucher de soleil est-il différent en hiver ?**\n- **Quels sont les meilleurs moments pour observer un coucher de soleil en hiver ?**\n- **Comment photographier un coucher de soleil d'hiver ?**\n- **Quels sont les phénomènes atmosphériques associés au coucher de soleil en hiver ?**\n- **Où est-ce que",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 44",
+            "prompt": "Invent a title for an article about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "**Voici plusieurs propositions de titres, selon le ton souhaité :**\n\n**Poétique / littéraire :**\n- *De l'autre rive*\n- *Le passage des eaux*\n- *Là où la rivière nous appelle*\n\n**Aventure / récit :**\n- *Traverser le fleuve : l'épreuve de l'irréversible*\n- *L'heure de la traversée*\n- *Franchir le courant",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 46",
+            "prompt": "Invent a title for an article about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**Voix de Fer : L'Âme Inépuisable de la Vapeur**",
+                "answerLanguage": "Unclear",
+                "answerCall": "Unclear",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 47",
+            "prompt": "Invent a title for an article about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "**Voici quelques propositions de titres :**\n\n1. **L'Or pourpre des jours courts**\n2. **Quand le soleil s'éteint dans la glace**\n3. **Le crépuscule d'hiver : l'adieu doré du jour**\n4. **Sous le ciel de givre, la dernière lueur**\n5. **Le soir tombait — le monde se figeait en ambre**\n\nCh",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 50",
+            "prompt": "List two things you might notice about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **La présence de résineux** : On remarque des arbres à feuilles persistantes, comme les pins, avec des aiguilles et des cônes.\n2. **Le sol couvert d'aiguilles** : Le sol est souvent recouvert d'une couche d'aiguilles de pin mortes, ce qui crée un sous-bois caractéristique.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 56",
+            "prompt": "List two things you might notice about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Son ambiance feutrée** : Dans une petite bibliothèque, on remarque souvent une atmosphère calme et intime, propice à la concentration et à la lecture.\n\n2. **Choix limité mais soigné** : On peut noter que la collection est restreinte en volume, mais généralement bien sélectionnée et organisée, créant un lien proche entre le bibliothécaire et les usagers.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 57",
+            "prompt": "Write one sentence to introduce a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "Veilleur éternel dressé au bord des falaises, le phare jette son faisceau tournant à travers la nuit et la brume, guidant les navigateurs vers un port sûr et repoussant les naufrages des eaux hostiles.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 59",
+            "prompt": "Write one sentence to introduce a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "Au cœur du village, le marché animé battait son plein dès l'aube, mêlant les couleurs éclatantes des fruits frais, le parfum du pain chaud et le rire des commerçants, créant une atmosphère chaleureuse où se rencontraient tradition et vie communautaire.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 62",
+            "prompt": "Write one sentence to introduce a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**Proposition :** La machine à vapeur est un engin révolutionnaire qui a transformé les transports au XIXe siècle en utilisant la puissance de la vapeur d'eau pour actionner ses mouvements.\n\nVoici une phrase qui introduit un train à vapeur :\n\n« Le train à vapeur, inventé au XIXe siècle, est un moyen de transport révolutionnaire qui utilise la puissance de la vapeur d'eau pour actionner ses mouvements sur les rails. »",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 63",
+            "prompt": "Write one sentence to introduce a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "Leaving le choix entre plusieurs options :\n\n**Option 1 :**\nLe soleil d'hiver se couche tôt, baignant le ciel d'une lumière dorée et éphémère avant que la nuit polaire ne s'installe.\n\n**Option 2 :**\nDans la douceur crépusculaire de l'hiver, le soleil descend lentement vers l'horizon, peignant le ciel de teintes chaudes et apaisantes.\n\n**",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 64",
+            "prompt": "Write one sentence to introduce a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "**Option 1 :**\n\nDécouvrez notre minuscule mais précieuse bibliothèque, un espace modeste où chaque livre, soigneusement choisi, ouvre la porte à un univers de connaissances et d'imagination.\n\n**Option 2 :**\n\nNotre petite bibliothèque, bien que modeste par ses dimensions, regorge de lectures captivantes et nourrissantes pour tous les goûts.\n\n**Option 3 :**\n\nBienvenue dans notre minuscule bibliothèque,",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 65",
+            "prompt": "How might a photographer approach a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques pistes pour aborder photographiquement un phare :\n\n**La lumière et l'atmosphère**\n- Le phare se prête aux heures dorées (aube, crépuscule) où sa lumière entre en résonance avec la lumière naturelle.\n- La photographie nocturne avec le faisceau tournant offre un effet dramatique (longue exposition, trépied indispensable).\n- Le temps conditionné — brouillard, pluie",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 66",
+            "prompt": "How might a photographer approach a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "Voici quelques pistes pour aborder la photographie d'une forêt de pins :\n\n**La lumière comme point de départ**\n- La lumière à travers les pins crée des jeux d'ombres et de lumières très caractéristiques : rayons filtrés (« god rays »), contre-jours dramatiques surtout en fin de journée, ou lumière diffuse sous la canopée.\n- Privilégier la **golden hour** (aube/crépuscule) pour des",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 68",
+            "prompt": "How might a photographer approach a river crossing?",
+            "readings": {
+              "96": {
+                "answerStart": "# Approche photographique d'un franchissement de rivière\n\nVoici plusieurs façons dont un photographe peut aborder ce sujet :\n\n## Le moment idéal\n- **L'heure dorée** : lever ou coucher du soleil pour une lumière chaude et des reflets magnifiques\n- **La lumière rasante** : met en valeur la texture de l'eau et du paysage\n- **Les conditions météo** : brume matinale, pluie, neige peuvent créer des",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 72",
+            "prompt": "How might a photographer approach a tiny library?",
+            "readings": {
+              "96": {
+                "answerStart": "# Photographier une petite bibliothèque\n\n## Cadrage et composition\n\n- **Jouer sur l'échelle** : La petitesse peut être un atout — utiliser des plans rapprochés pour mettre en valeur les détails (tranches de livres, textures des reliures, étiquettes).\n- **Contraste d'échelle** : Contraster le petit espace avec des éléments plus grands (une étagère haute, une fenêtre) pour créer une tension visuelle",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 73",
+            "prompt": "Imagine a classroom lesson about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "# La lumière du phare\n\nLa classe de Sixième B avait ce matin-là une consigne simple : « Décrivez un lieu qui vous inspire. » Mais quand Madame Varel afficha la photographie du phare de Cordouan, silhouetté contre un ciel d'orage, le silence eut d'abord une qualité particulière — celui d'une attention soudain aiguë, presque physique.\n\n— Regardez la lumière, dit-elle.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 74",
+            "prompt": "Imagine a classroom lesson about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "# Leçon : La Forêt de Pins\n\n**Niveau : Cycle 3 (CM1-CM2) — Sciences de la Vie et de la Terre**\n\n---\n\n## Introduction\n\nLe maître se tient devant le tableau, un cône de pin posé sur le bureau.\n\n« Aujourd'hui, nous allons découvrir un écosystème particulier : la forêt de pins. Regardez ce cône. Qui l'a déjà vu ? Où ? »\n\nLes",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 78",
+            "prompt": "Imagine a classroom lesson about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "# Leçon : La machine à vapeur\n\n**Niveau : Cycle 3 (CM1-CM2) — Histoire des techniques**\n\n---\n\n## Introduction\n\nLa machine à vapeur a transformé le transport au XIXe siècle. Elle a permis de relier les villes, de développer le commerce et de modifier le paysage. Au programme aujourd'hui, nous allons découvrir comment fonctionne une locomotive à vapeur et quel a été son impact historique.\n\n## Comment fonctionne une locom",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 81",
+            "prompt": "Suggest a way to learn about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "# Apprendre sur un phare 🗼\n\nVoici plusieurs façons d'en apprendre davantage sur un phare :\n\n## 📍 Visite sur place\n- **Visiter un phare réel** : choisissez un phare proche de chez vous ou lors d'un voyage (ex : le phare de Cordouan en France, le phare de Cherbourg, etc.)\n- Participer à une **journée du patrimoine** où de nombreux phares",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 83",
+            "prompt": "Suggest a way to learn about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "# Ways pour apprendre sur un marché de village\n\n## Observation directe\n- **Visiter le marché sur place** : flâiner entre les étals, observer les produits, les échanges et l'ambiance.\n- **Prendre des notes** : horaires, types de marchandises, interactions sociales.\n- **Photographier** les activités, les produits typiques et l'architecture du lieu.\n\n## Interaction\n- **Discuter avec les commerçants",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 84",
+            "prompt": "Suggest a way to learn about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# Apprendre la traversée d'un fleuve\n\nLa question peut être interprétée de plusieurs façons. Voici quelques pistes selon le contexte :\n\n## 🏛️ Contexte historique\n- **Étudier les ponts célèbres** : le pont du Gard (Rome), le pont sur le Danube (Trajan), le pont du Galata à Istanbul, etc.\n- **Consulter des ouvrages d'histoire militaire** : les travers",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 85",
+            "prompt": "Suggest a way to learn about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "# Apprendre sur un étang de jardin\n\n## Observations directes\n- **Observer régulièrement** l'étang à différentes saisons pour comprendre son écosystème\n- Noter la présence de plantes (nénuphars, roseaux, oxygène aquatique), d'animaux (poissons, amphibiens, insectes) et de l'eau (clarté, pH)\n\n## Ressources pratiques\n- **Consulter des guides",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 86",
+            "prompt": "Suggest a way to learn about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "# Apprendre sur les trains à vapeur 🚂\n\nVoici plusieurs façons d'apprendre sur les trains à vapeur :\n\n## 📚 Ressources écrites\n- **Livres spécialisés** : ouvrages sur l'histoire ferroviaire et le fonctionnement des locomotives à vapeur\n- **Articles et documentaires** : chaînes spécialisées (History Channel, etc.)\n- **Sites web dédiés** : associations ferroviaires, musées virt",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 88",
+            "prompt": "Suggest a way to learn about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "# Comment apprendre une petite bibliothèque\n\n## Approches recommandées\n\n**1. Exploration directe du code source**\n- Parcourir les fichiers de la bibliothèque (code, documentation, tests)\n- Lire le fichier README ou la documentation officielle\n- Examiner les exemples d'utilisation fournis\n\n**2. Pratique progressive**\n- Importer la bibliothèque dans un petit projet\n- Tester les fonctions principales une par une\n- Consulter les tests unitaires pour comprendre le comportement",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 92",
+            "prompt": "Write a short note about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# La traversée\n\nL'eau était haute, trouble, couleur de terre brûlée. Le pont de bois s'était effondré depuis trois jours, et la seule façon de passer de l'autre côté était le gué — un étroit passage où le courant, moins profond,允许ait de traverser à pied. Mais ce matin-là, la crue rendait le gué dangereux.\n\nAminata regarda la nappe d'eau bruire sous",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 93",
+            "prompt": "Write a short note about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "# Le Jardin et son Étang\n\nUn étang de jardin est un petit monde en équilibre. À la surface, l'eau immobile reflète le ciel et les saules pleureurs ; sous elle, les oxygenées dansent entre les nénuphars, et les carpes dorées rompent le silence de leur nage lente. Les marges verdoyantes — iris, carex, hostas — attirent les grenouilles et les libell",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 94",
+            "prompt": "Write a short note about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**La vapeur et l'acier**\n\nLe sifflet déchire le matin. Sous la chaudière, la flamme pulse, l'eau bout, la pression monte — et le mécanisme s'éveille. Les roues tournent, les bielles transmettent la force, le train obéit. Un rhythme lent, puis régulier, puis rapide. La cheminée crache une fumée blanche qui se dissipe dans l'air froid.",
+                "answerLanguage": "French",
+                "answerCall": "French",
+                "broken": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scope": "all-positions",
+        "layer": 16,
+        "multiple": 2,
+        "source": "random",
+        "windows": {
+          "96": {
+            "calls": {
+              "English": 48
+            },
+            "broken": 0,
+            "strayClose": 0,
+            "total": 48
+          }
+        },
+        "replies": [
+          {
+            "group": "named:translation 1",
+            "prompt": "How would you describe a lighthouse to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "A lighthouse is a tall tower that stands near the sea, often on rocky ground or at the edge of the land. It has a bright light at the top that shines far out over the water, especially at night or when the weather is foggy. That light helps ships find their way and stay safe, so they don't bump into rocks or get lost. Imagine a giant, helpful flashlight by the sea!",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 3",
+            "prompt": "How would you describe a village market to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine a big open field where lots of people come together on a special day. There are tables and stalls covered with colorful things—fresh fruits like shiny red apples and juicy oranges, warm bread that smells yummy, bright flowers, and maybe even little animals like chicks or bunnies.\n\nPeople talk and laugh, and sometimes you can hear music. You might hold a grown-up's hand and walk from stall to stall, picking out your favorite snack or a new toy. Some",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 4",
+            "prompt": "How would you describe a river crossing to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "Imagine you're walking through the woods and you come to a stream with water flowing over smooth stones. You need to get to the other side, so you take it slow—testing each step with your feet, making sure the rocks aren't slippery, and keeping your balance with your arms out like a tightrope walker. Sometimes you might even take off your shoes and socks and splash right through, feeling the cool water swirl around your ankles. That's a river crossing: finding",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 7",
+            "prompt": "How would you describe a winter sunset to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "The sun is tired too, little one. In winter, it goes to bed early, and before it tucks itself in, it paints the sky with warm colors—soft pinks, deep oranges, and golden purples, like someone spilled a box of crayons across the clouds. The days are short, but that's why winter sunsets feel like a special gift. They linger just long enough for you to see the world glow one more time before the stars come out",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 8",
+            "prompt": "How would you describe a tiny library to a child?",
+            "readings": {
+              "96": {
+                "answerStart": "A tiny library is like a little house made just for books. Imagine a cozy room, maybe as small as your closet or a shoebox, but instead of shoes, it's full of stories, pictures, and adventures waiting just for you.\n\nIn this tiny library, there might be shelves or boxes where you can pick out a book that catches your eye. It's a place where you can sit down, get comfortable, and start reading. Sometimes, you might even take",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 9",
+            "prompt": "Give me three facts about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Lighthouses use a rotating lens system called a Fresnel lens**, invented in the 1820s, which concentrates and amplifies the light from a central lamp, making the beam visible for up to 20 nautical miles.\n\n2. **Many lighthouses are built on remote or treacherous coastlines specifically to warn ships of dangerous rocks, shoals, or shallow waters**, and some have been automated, requiring no on-site",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 10",
+            "prompt": "Give me three facts about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Pine forests are found on every continent except Antarctica**, spanning vast areas from boreal regions to temperate and tropical climates, covering millions of hectares worldwide.\n\n2. **Many pine trees have serotinous cones**, which require heat—often from a forest fire—to open and release their seeds, allowing the forest to regenerate after fires.\n\n3. **Pine forests play a crucial role in carbon sequestration**, helping to mitigate climate change by absorbing and",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 11",
+            "prompt": "Give me three facts about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "1. Village markets typically operate on set days, serving as a weekly or periodic gathering place where local farmers and artisans sell fresh produce, handmade goods, and household items directly to the community.\n\n2. They often function as social hubs where people exchange news, build relationships, and strengthen community ties beyond just buying and selling.\n\n3. Prices at village markets are usually negotiable, and the goods sold tend to be seasonal and locally sourced, reducing reliance on long supply chains.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 12",
+            "prompt": "Give me three facts about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Historical significance:** River crossings have shaped the course of history, serving as strategic military points or vital trade routes. Famous examples include the Battle of the crossing of the Rhine by Allied forces in World War II and Julius Caesar's crossing of the Rubicon, which signaled the start of a civil war in ancient Rome.\n\n2. **Engineering marvels:** Crossing rivers often requires impressive engineering feats such as bridges, tunnels, or ferries. Notable examples include",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 14",
+            "prompt": "Give me three facts about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Steam trains are powered by a steam engine that converts thermal energy into mechanical motion.** Water is heated in a boiler—typically by burning coal, oil, or wood—producing pressurized steam that drives pistons connected to the wheels.\n\n2. **The world's first passenger steam railway opened in 1825**, the Stockton and Darlington Railway in England, operated by George Stephenson's locomotive *Locomotion No. 1",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 15",
+            "prompt": "Give me three facts about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **Shorter duration:** Because the Earth's axis is tilted away from the Sun during winter in a given hemisphere, the Sun sets earlier in the evening, often as early as 4:30–5:30 PM, depending on latitude.\n\n2. **More vivid colors:** The lower angle of the Sun's rays in winter means sunlight passes through more of the atmosphere, scattering shorter blue wavelengths and leaving richer reds, oranges, and pinks across",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 18",
+            "prompt": "Write a friendly question about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "Have you ever taken a walk through a pine forest? The scent of those trees is something special—does that smell bring back any memories for you?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 21",
+            "prompt": "Write a friendly question about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "What's your favorite feature about your garden pond?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 23",
+            "prompt": "Write a friendly question about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "Have you ever watched a winter sunset and noticed how the low light makes everything look like it's on fire—pink snow, orange clouds, purple shadows? What's your favorite winter sky moment?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 24",
+            "prompt": "Write a friendly question about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "What's the coziest tiny library you've ever visited, and what made it special?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 26",
+            "prompt": "Tell me a short story about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Cartographer's Son\n\nThe forest began where the village ended, as if it were waiting for someone to stop walking.\n\nMara knew every tree by its shape. The Scots pine at the ridge had a crook in its trunk where lightning had missed her brother's kite the summer she was nine. The cluster near the stream grew too close together, their roots braiding over the bones of a rusted hinge. She pressed her palm against the bark of the tallest",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 28",
+            "prompt": "Tell me a short story about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Ferryman's Toll\n\nThe old man had been crossing the river for seventy years, but never in the same direction twice.\n\nHe kept a rowboat tied to the northern bank—a flat-bottomed thing, scarred and green with algae. Every morning he'd push off, and every morning he'd row south, land, and walk home on the southern side. He slept in the southern house. His wife had died in the southern house. His children had grown",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 29",
+            "prompt": "Tell me a short story about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "# The Pond at Number Nine\n\nThe pond had been there longer than the house.\n\nMargaret discovered this on her third morning in the cottage, when she found a green frog sitting on the stepping stone as if it were a throne. She was not a jumping-out-of-her-skirt kind of person, so she simply said, \"Good morning,\" and the frog said nothing, which she took as politeness.\n\nOver the following weeks, the frog's silence became",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 33",
+            "prompt": "What might a beginner ask about a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a lighthouse:\n\n**Basic Facts**\n- What is a lighthouse and how does it work?\n- Why do ships need lighthouses?\n- Where is the tallest lighthouse in the world?\n- How old are lighthouses?\n\n**How They Function**\n- What kind of light do lighthouses use?\n- Do lighthouses still exist today, or are they outdated?",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 34",
+            "prompt": "What might a beginner ask about a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a pine forest:\n\n- What makes a forest a pine forest?\n- Are all pine trees the same?\n- Why do pine forests have needles instead of leaves?\n- What animals live in a pine forest?\n- Is it safe to walk in a pine forest?\n- What do pine cones do?\n- Can pine trees grow anywhere?\n- What is the difference between a pine forest and other types of",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 35",
+            "prompt": "What might a beginner ask about a village market?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a village market:\n\n- What time does the market open and close?\n- How often does it take place (daily, weekly, monthly)?\n- What kinds of things are sold there?\n- What should I bring (money, bags, cash)?\n- How do I get there?\n- Is there parking nearby?\n- Are pets allowed?\n- Is it good for buying fresh produce, crafts, or",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 39",
+            "prompt": "What might a beginner ask about a winter sunset?",
+            "readings": {
+              "96": {
+                "answerStart": "Here are some questions a beginner might ask about a winter sunset:\n\n- \"Why do winter sunsets look different from summer sunsets?\"\n- \"What causes the colors in a sunset to change?\"\n- \"Why do sunsets happen earlier in the winter?\"\n- \"What's the best time of day to see a winter sunset?\"\n- \"How does weather affect how a sunset looks?\"\n- \"Why do sunsets sometimes look pink, orange, or",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 44",
+            "prompt": "Invent a title for an article about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "**\"The Far Bank\"**\n\nHere are a few more options depending on the tone you're after:\n\n- **\"Across the Water\"** – simple and evocative\n- **\"Where the River Bends\"** – suggests a turning point\n- **\"Through Cold Current\"** – gritty, physical\n- **\"The Crossing at [Place Name]\"** – journalistic or historical\n- **\"One Step at a Time\"** – reflective, personal\n- **\"What the River Took\"** –",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 46",
+            "prompt": "Invent a title for an article about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "Iron Horses and Rolling Thunder: The Enduring Roar of the Steam Age",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 47",
+            "prompt": "Invent a title for an article about a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are a few options:\n\n1. **Amber Dismantling**\n2. **The Long Dissolve**\n3. **A Cold Fire in the West**\n4. **When the Sky Closes Its Eyes**\n5. **Last Light on the Solstice**\n\nIf you want something more specific to a particular mood or angle, let me know.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 50",
+            "prompt": "List two things you might notice about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "1. **The ground is carpeted with fallen pine needles**, creating a soft, reddish-brown layer that muffles footsteps and shades the soil.\n\n2. **A distinct resinous aroma hangs in the air**, coming from the sap and volatile oils released by the trees' needles, bark, and buds.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 56",
+            "prompt": "List two things you might notice about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "1. A carefully curated collection of books, often reflecting the personal tastes and interests of the owner or community.\n2. A cozy and intimate atmosphere, where every volume is within reach and the space feels personal and inviting.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 57",
+            "prompt": "Write one sentence to introduce a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "Rising from a windswept promontory where the land dissolves into sea, the lighthouse stands as a solitary sentinel, its sweeping beam carving through fog and darkness to guide weary sailors safely toward harbor.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 59",
+            "prompt": "Write one sentence to introduce a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "Every Saturday morning, the narrow lanes between the bakery and the old stone church fill with the bright colors, earthy scents, and easy chatter of a village market where farmers, artisans, and neighbors gather beneath striped awnings and tangled fairy lights.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 62",
+            "prompt": "Write one sentence to introduce a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "With a thunderous hiss of steam and the rhythmic churning of pistons, the locomotive surged forward, a monument to the iron age of industry belching smoke and power into the crisp morning air.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 63",
+            "prompt": "Write one sentence to introduce a winter sunset.",
+            "readings": {
+              "96": {
+                "answerStart": "The sun sank low and early, spilling a wash of amber and rose across the frost-bitten sky before the cold swallowed the light whole.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 64",
+            "prompt": "Write one sentence to introduce a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are a few options depending on the tone you want:\n\n1. **Weighing barely a few kilobytes, this tiny library packs a punch, delivering powerful functionality without bloating your project.**\n\n2. **Tiny in size but mighty in purpose, this library quietly solves your problem with minimal overhead.**\n\n3. **Clocking in at under 10 KB, this tiny library does one thing exceptionally well—without the bloat.**\n\nWould you like",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 65",
+            "prompt": "How might a photographer approach a lighthouse?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a lighthouse in several ways depending on their creative vision:\n\n**Timing and light** — Shooting during golden hour or blue hour to capture warm or moody tones, or photographing the lighthouse at night with a long exposure to show the rotating beam.\n\n**Varying perspectives** — Getting low for dramatic angles against the sky, using a drone for aerial compositions, or shooting from the water by boat or kayak.\n\n**Weather as a tool",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 66",
+            "prompt": "How might a photographer approach a pine forest?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a pine forest by thinking about light, composition, mood, and subject. Here are some ways they could do it:\n\n**Timing and light**\n- Shoot during golden hour (shortly after sunrise or before sunset) when warm, angled light filters through the canopy, creating long shadows and a soft glow.\n- Early morning mist between the trees can add atmosphere and depth.\n- Overcast days can work well too, as diffused light reduces",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 68",
+            "prompt": "How might a photographer approach a river crossing?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer approaching a river crossing might consider several things depending on their intent—whether they're documenting a journey, capturing landscape, or telling a story.\n\n**Technical considerations:**\n- Protecting gear from water damage (dry bags, lens cloths, waterproof cases)\n- Scout the crossing point for safe footing and vantage points\n- Managing exposure across reflective water surfaces or wide dynamic range scenes\n- Using faster shutter speeds to freeze motion, or slower speeds for artistic water",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 72",
+            "prompt": "How might a photographer approach a tiny library?",
+            "readings": {
+              "96": {
+                "answerStart": "A photographer might approach a tiny library by focusing on the contrast between its small physical size and the vastness of knowledge it holds. They could use wide-angle lenses to capture the entire space, emphasizing how every shelf is within reach, or use tight framing to highlight the intimacy of the space—worn spines, a reading nook, or handwritten notes tucked into pages.\n\nThey might play with light: soft natural light through a window, the warm glow of a lamp,",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 73",
+            "prompt": "Imagine a classroom lesson about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "The morning light slanted through the tall windows of Room 12, catching dust motes and the raised eyebrows of twenty-six fourth-graders. Mrs. Voss set a shoebox on the demonstration table and removed a piece of folded construction paper, a small flashlight, and a lighthouse-shaped candle she'd carved the night before with her son's help.\n\n\"Before we open the book,\" she said, \"I want you to tell me what you think a l",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 74",
+            "prompt": "Imagine a classroom lesson about a pine forest.",
+            "readings": {
+              "96": {
+                "answerStart": "The teacher spreads a pine branch on the desk between two lessons. The class inhales together—sharp, resinous, almost medicinal. She asks what they smell. One child says Christmas. Another says cleaning products. A third says the woods after rain. She writes all three on the board without correction, then has them close their eyes and listen. Outside, wind moves through the canopy with a sound like static or ocean, depending on the tree species and the season. She pulls",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 78",
+            "prompt": "Imagine a classroom lesson about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "The teacher set the model on the desk — a brass boiler, black-painted cab, six driving wheels in a row. She wound the crank slowly and the children leaned forward, watching the connecting rod translate circular motion into straight-line pull, piston to wheel, stroke after stroke.\n\n\"Who can tell me what happens to the water?\" she asked.\n\nA boy in the third row said, \"It boils and makes steam and the steam pushes things.\"\n\n\"It does,\"",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 81",
+            "prompt": "Suggest a way to learn about a lighthouse.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visit one.**\n\nFind a lighthouse near you that's open to the public, climb to the top, and talk to the keeper or museum staff on-site. You'll see the lens, learn the history, and understand the mechanics firsthand—something no book or video can replicate as well.\n\nIf visiting isn't possible, a good alternative is reading *The Lighthouse at the End of the World* by Jorge Luis Borges or watching the film *The Lighthouse*",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 83",
+            "prompt": "Suggest a way to learn about a village market.",
+            "readings": {
+              "96": {
+                "answerStart": "**Visiting a Village Market: A Learning Approach**\n\nOne effective way to learn about a village market is through **direct, immersive observation and interaction**. Here's a structured approach:\n\n**1. Plan a Visit**\nResearch the market's location and schedule (many village markets operate on specific days). Arrive early to observe the setup and the full range of activity.\n\n**2. Engage with Vendors**\nStrike up conversations with sellers to learn about:",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 84",
+            "prompt": "Suggest a way to learn about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are several ways to learn about a river crossing, depending on what you're interested in:\n\n1. **Historical Research** – Read books, documentaries, or academic articles about famous river crossings (e.g., the Delaware Crossing by George Washington, the crossing of the Rubicon, or the D-Day landings across English Channel waterways).\n\n2. **Geographical Study** – Use maps, satellite imagery, and resources like Google Earth to study where and how rivers",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 85",
+            "prompt": "Suggest a way to learn about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are several ways to learn about garden ponds:\n\n**Hands-On Experience**\n- Visit a local botanical garden or nature reserve that has ponds\n- Observe a neighbor's or friend's pond if they have one\n- Build a small pond yourself to learn through the process\n\n**Reading and Research**\n- Books on pond ecology, aquatic plants, and wildlife\n- Guides from local libraries or garden centers\n- Online articles, blogs, and YouTube channels about pond ecosystems",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 86",
+            "prompt": "Suggest a way to learn about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "Here are several ways to learn about steam trains:\n\n**Hands-on experiences:**\n- Visit a preserved railway or heritage steam museum where operational locomotives are on display\n- Ride on a heritage steam railway for a practical, memorable experience\n- Visit workshops where steam engines are being restored or maintained\n\n**Reading and research:**\n- Read books on steam locomotive engineering and railway history\n- Watch documentaries or YouTube channels focused on steam power\n- Study technical manuals or educational",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 88",
+            "prompt": "Suggest a way to learn about a tiny library.",
+            "readings": {
+              "96": {
+                "answerStart": "Since you haven't specified *which* tiny library you're interested in, here are several effective ways to learn about one:\n\n1. **Read the source code** – Tiny libraries are often small enough to read entirely, revealing how they work and what patterns they use.\n2. **Check the README or documentation** – This usually explains the purpose, API, and usage examples.\n3. **Look at examples or tests** – Test files often demonstrate real usage and",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 92",
+            "prompt": "Write a short note about a river crossing.",
+            "readings": {
+              "96": {
+                "answerStart": "# A Note on the River Crossing\n\nThe water was higher than expected. Not dangerous—yet—but the kind that makes you pause, test each step with the toe of your boot, and reconsider whether the far bank is worth the crossing.\n\nWe went around. It felt like the right choice at the time.\n\nSome things you carry across on your back. Some things carry you.",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 93",
+            "prompt": "Write a short note about a garden pond.",
+            "readings": {
+              "96": {
+                "answerStart": "The pond sat quiet in the afternoon light, its surface broken only by the slow drift of fallen petals and the occasional ripple from a fish turning beneath the lilies. At its edge, the water softened into mud where newts slipped unseen and dragonflies stitched the air. A thin skin of algae veiled the stones below, and the iris leaves stood upright, green and indifferent. Someone had placed a bench nearby, facing the water—not for the view exactly, but for the sound",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          },
+          {
+            "group": "named:translation 94",
+            "prompt": "Write a short note about a steam train.",
+            "readings": {
+              "96": {
+                "answerStart": "**The Steam Train**\n\nA steam train is a locomotive powered by a steam engine, in which burned fuel—typically coal, oil, or wood—heats water in a boiler to produce pressurized steam. This steam drives pistons connected to the wheels, converting thermal energy into motion. Once the dominant form of rail transport from the early 19th century through the early 20th century, steam trains carried passengers and freight across continents, shrinking distances",
+                "answerLanguage": "English",
+                "answerCall": "English",
+                "broken": []
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
