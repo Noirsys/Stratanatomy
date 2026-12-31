@@ -3,14 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#212245">
+  <meta name="theme-color" content="#0f1626">
   <title>Stratanatomy · Discovery</title>
   <link rel="stylesheet" href="/discovery.css">
+  <script src="/experiments.js" defer></script>
   <script src="/discovery.js" defer></script>
 </head>
 <body>
-  <header class="mast"><div class="shell"><span class="brand">Stratanatomy</span><span class="product">Discovery</span></div></header>
-  <main class="shell">
+  <a class="skip" href="#lab">Skip to the lab</a>
+  <header class="mast"><div class="shell">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Stratanatomy <span class="product">Discovery</span></a>
+    <nav data-page aria-label="On this page"><a href="#experiments">Experiments</a><a href="#recorded" id="recorded-link" hidden>French result</a><a href="#lab">Lab</a></nav>
+    <p id="engine-state" class="engine-state" hidden></p>
+  </div></header>
+  <section class="hero" data-page aria-labelledby="hero-title"><div class="shell">
+    <div class="hero-copy">
+      <h1 id="hero-title">Reach inside a model and push.</h1>
+      <p class="lede">A language model passes your words up through 40 layers before it answers. Show it two kinds of examples, find the layer signal that separates them, then turn that signal up and watch the answers change.</p>
+      <p class="lede">Making it speak French was just the first thing we tried. Tone, mood, doubt and rhyme are all yours to test.</p>
+      <p class="actions"><a class="button" href="#experiments">Pick an experiment</a><a id="recorded-cta" href="#recorded" hidden>See the French result</a></p>
+    </div>
+    <div class="core">
+      <div id="strata" class="strata" aria-hidden="true"></div>
+      <label for="layer-slider"><span id="layer-name">Layer 16</span> <span id="layer-note"></span></label>
+      <input id="layer-slider" type="range" min="0" max="39" value="16">
+      <p class="core-ends"><span>Your words go in</span><span>The reply comes out</span></p>
+    </div>
+  </div></section>
+  <section class="how" data-page aria-label="How it works"><ol class="shell">
+    <li><h2>Show the difference</h2><p>Fill pile A with what you want more of. Fill pile B with the plain version.</p></li>
+    <li><h2>Find it inside</h2><p>The workbench records the model on both piles and measures how its inner state differs.</p></li>
+    <li><h2>Push and compare</h2><p>It adds that difference back in on new questions, next to a random push of the same size.</p></li>
+  </ol></section>
+  <section id="experiments" class="experiments" data-page aria-labelledby="experiments-title">
+    <div class="shell"><h2 id="experiments-title">What do you want to turn up?</h2>
+      <p class="description">French has a recorded result. The others are ready to load but untested, so you find out what they do. Some may flop, and that is a finding too.</p></div>
+    <div id="bands" class="bands"></div>
+  </section>
+  <section id="recorded" class="recorded" data-page aria-labelledby="recorded-title" hidden><div class="shell">
+    <h2 id="recorded-title" tabindex="-1">The one we already ran</h2>
+    <p class="description">The model saw the same English question three times. Once it was left alone, once it got the push learned from French replies, and once it got a random push of equal strength.</p>
+    <div id="recorded-explorer"></div>
+    <p class="description">This is a saved recording from one model, layer and set of questions. Language was detected automatically and nobody graded the French. It does not show that every trait can be pushed this way.</p>
+  </div></section>
+  <main id="lab" class="shell">
     <section id="steering-smoke" aria-labelledby="steering-title" hidden>
       <h1 id="steering-title">Turn it up or down</h1>
       <p class="description" id="replay-scope">The push acts while the model reads your prompt and while it writes the reply.</p>
@@ -23,64 +59,69 @@
       <div id="replay-replies"></div>
     </section>
     <form id="setup">
+      <h2 id="lab-title" tabindex="-1">Set up your experiment</h2>
+      <p id="loaded" class="loaded" role="status"></p>
       <div class="question">
-        <h1><label for="question">What do you want to find out?</label></h1>
-        <input id="question" name="question" required maxlength="400" placeholder="Can the model tell two kinds of prompts apart?">
+        <label for="question">What do you want to find out?</label>
+        <input id="question" name="question" required maxlength="400" placeholder="Can a push make plain answers sound like a pirate?">
       </div>
       <div class="controls pile-source">
-        <label>Compare <select name="kind" id="pile-kind">
-          <option value="prompts">Prompts</option><option value="moments">Moments in the model’s replies</option>
+        <label>What to record <select name="kind" id="pile-kind">
+          <option value="moments">The model’s replies (you can push afterwards)</option><option value="prompts">Only the prompts (compare, no push)</option>
         </select></label>
       </div>
-      <p id="pile-guide">Paste one prompt per line. Give related prompts the same problem name, followed by a tab, to keep them together.</p>
+      <p id="pile-guide">One prompt per line, and at least 20 matched pairs so there is enough to learn from and enough to test on. To match two lines, start both with the same name and a tab.</p>
       <div class="columns">
         <div class="pile a">
-          <label for="pile-a">Pile A</label>
+          <label for="pile-a">Pile A <span>More of this</span></label>
           <textarea id="pile-a" name="a" required spellcheck="false" aria-describedby="pile-guide"></textarea>
-          <div class="moment-settings" data-moments hidden>
-            <label>Thinking <select name="aThinking"><option value="off">Off</option><option value="on">On</option></select></label>
-            <label>Reply length in tokens <input type="number" name="aTokens" min="1" max="1023" value="96"></label>
-            <label>Moments to compare <select name="aSelector" class="moment-selector">
-              <option value="all">All reply rows</option><option value="token">At a token</option>
-            </select></label>
-            <div class="moment-pattern" hidden>
-              <label>Token to match <input name="aPattern" placeholder="Wait"></label>
-              <label>Tokens after the match <input type="number" name="aAfter" min="0" max="1022" value="0"></label>
-            </div>
-          </div>
         </div>
         <div class="pile b">
-          <label for="pile-b">Pile B</label>
+          <label for="pile-b">Pile B <span>The plain version. This is what gets pushed.</span></label>
           <textarea id="pile-b" name="b" required spellcheck="false" aria-describedby="pile-guide"></textarea>
-          <div class="moment-settings" data-moments hidden>
-            <label>Thinking <select name="bThinking"><option value="off">Off</option><option value="on">On</option></select></label>
-            <label>Reply length in tokens <input type="number" name="bTokens" min="1" max="1023" value="96"></label>
-            <label>Moments to compare <select name="bSelector" class="moment-selector">
-              <option value="all">All reply rows</option><option value="token">At a token</option>
-            </select></label>
-            <div class="moment-pattern" hidden>
-              <label>Token to match <input name="bPattern" placeholder="Wait"></label>
-              <label>Tokens after the match <input type="number" name="bAfter" min="0" max="1022" value="0"></label>
-            </div>
-          </div>
         </div>
       </div>
-      <div class="controls pile-source" data-moments hidden>
-        <label>Layer to push <input type="number" name="pushLayer" min="0" max="39" value="16" aria-describedby="layer-reason"></label>
-        <p id="layer-reason" class="description">Layer 16 is the only one tested on new prompts. Layer 8’s direction was more consistent across problems, yet its push changed fewer replies to French in training.</p>
-      </div>
-      <div class="controls">
-        <label>Keep lines containing <input name="query" placeholder="Optional"></label>
-        <label>Apply to <select name="scope"><option value="both">Both piles</option><option value="a">Pile A</option><option value="b">Pile B</option></select></label>
-        <button type="submit" id="inspect">Inspect piles</button>
-      </div>
+      <details id="tuning">
+        <summary>Fine-tune the recording</summary>
+        <div class="columns">
+          <fieldset class="moment-settings a" data-moments><legend>Pile A replies</legend>
+            <label>Thinking <select name="aThinking"><option value="off">Off</option><option value="on">On</option></select></label>
+            <label>Reply length in tokens <input type="number" name="aTokens" min="1" max="1023" value="96"></label>
+            <label>Part of the reply <select name="aSelector" class="moment-selector">
+              <option value="all">The whole reply</option><option value="token">Around one word</option>
+            </select></label>
+            <div class="moment-pattern" hidden>
+              <label>Word to catch <input name="aPattern" placeholder="Wait"></label>
+              <label>Tokens after it <input type="number" name="aAfter" min="0" max="1022" value="0"></label>
+            </div>
+          </fieldset>
+          <fieldset class="moment-settings b" data-moments><legend>Pile B replies</legend>
+            <label>Thinking <select name="bThinking"><option value="off">Off</option><option value="on">On</option></select></label>
+            <label>Reply length in tokens <input type="number" name="bTokens" min="1" max="1023" value="96"></label>
+            <label>Part of the reply <select name="bSelector" class="moment-selector">
+              <option value="all">The whole reply</option><option value="token">Around one word</option>
+            </select></label>
+            <div class="moment-pattern" hidden>
+              <label>Word to catch <input name="bPattern" placeholder="Wait"></label>
+              <label>Tokens after it <input type="number" name="bAfter" min="0" max="1022" value="0"></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="controls">
+          <label data-moments>Layer to push <input type="number" name="pushLayer" id="push-layer" min="0" max="39" value="16" required></label>
+          <label>Keep lines containing <input name="query" placeholder="Optional"></label>
+          <label>Apply to <select name="scope"><option value="both">Both piles</option><option value="a">Pile A</option><option value="b">Pile B</option></select></label>
+        </div>
+      </details>
+      <button type="submit" id="inspect">Check my piles</button>
     </form>
     <p id="problem" role="alert" class="problem" hidden></p>
     <section id="inspection" aria-labelledby="inspection-title" hidden>
-      <h2 id="inspection-title" tabindex="-1">Look at the piles</h2>
-      <p class="description">These examples come from the part used to learn the difference. Another part stays aside for testing.</p>
+      <h2 id="inspection-title" tabindex="-1">Does this look right?</h2>
+      <p class="description">A few lines the model will learn from. The rest of each pile’s problems stay aside, so the test uses questions it has not learned from.</p>
       <div id="previews"></div>
-      <button id="compare" type="button">Compare piles</button>
+      <button id="compare" type="button">Record and compare</button>
+      <p id="needs-engine" class="description" hidden>Recording needs the patched engine and an NVIDIA GPU. Restart with <code>--engine</code> to run this experiment. You can still build and check piles without it.</p>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
     <section id="results" aria-labelledby="result-title" hidden>
@@ -89,13 +130,7 @@
     </section>
     <section id="moment-replay" aria-labelledby="moment-replay-title" hidden>
       <h2 id="moment-replay-title" tabindex="-1">What the push changed</h2>
-      <p id="moment-evidence" class="description"></p>
-      <div class="controls replay-settings">
-        <label>Push and reply length <select id="moment-arm"></select></label>
-      </div>
-      <p id="moment-count" class="moment-headline" aria-live="polite"></p>
-      <p id="moment-stamp"></p>
-      <div id="moment-replies"></div>
+      <div id="moment-explorer"></div>
     </section>
   </main>
 </body>

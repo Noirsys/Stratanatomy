@@ -60,6 +60,25 @@ def compare_moments(comparison, subsets, load_capture, options, previous, progre
     return metadata, current
 
 
+def push_target(training):
+    """Name the language to score, or None when the piles do not differ by language."""
+    def matching(label, language=None):
+        return [reply["answerLanguage"] for reply in training if reply["label"] == label
+                and not reply["broken"] and reply["answerCall"] != "Unclear"
+                and language in (None, reply["answerLanguage"])]
+
+    languages = matching(1)
+    if not languages:
+        return None
+    language, count = Counter(languages).most_common(1)[0]
+    if count < .9 * sum(reply["label"] == 1 for reply in training):
+        return None
+    # A tone or style push keeps the language of both piles, so counting it says nothing.
+    if 2 * len(matching(-1, language)) >= sum(reply["label"] == -1 for reply in training):
+        return None
+    return language
+
+
 def run_moment_push(args, comparison, rows, recording, replies, options, scope, progress, command_builder):
     settings, layer = options
     if scope not in SCOPES:
@@ -69,13 +88,7 @@ def run_moment_push(args, comparison, rows, recording, replies, options, scope, 
     test = [comparison.examples[i] for i in rows if comparison.held_out[i] and comparison.labels[i] == -1
             and replies[i]["selected"]]
     direction = moment_direction(recording.tensors[layer], training)
-    target_languages = [reply["answerLanguage"] for reply in training if reply["label"] == 1
-                        and not reply["broken"] and reply["answerCall"] != "Unclear"]
-    target = None
-    if target_languages:
-        language, count = Counter(target_languages).most_common(1)[0]
-        if count >= .9 * sum(reply["label"] == 1 for reply in training):
-            target = language
+    target = push_target(training)
     lengths = (settings[-1].tokens,)
     thinking = settings[-1].thinking
     encoder = ChatPrompt(args.data / PACK, thinking=thinking)

@@ -20,6 +20,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+EXAMPLE = ROOT / "examples/language.json"
 sys.path.insert(0, str(ROOT / ".strata/engine/third_party/strata-gguf-py"))
 
 
@@ -255,18 +256,20 @@ def serve(args):
 
         app = Discovery(args, Recording, qwen_engine_command)
         files = {"/": ("discovery.html", "text/html"), "/discovery.js": ("discovery.js", "text/javascript"),
-                 "/discovery.css": ("discovery.css", "text/css")}
+                 "/discovery.css": ("discovery.css", "text/css"),
+                 "/experiments.js": ("experiments.js", "text/javascript")}
     else:
         app = Theatre(args)
         files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                  "/style.css": ("style.css", "text/css")}
+    files["/archivo.woff2"] = ("archivo.woff2", "font/woff2")
     host = f"127.0.0.1:{args.port}"
     origin = f"http://{host}"
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, body, mime, status=200):
             self.send_response(status)
-            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header("Content-Type", mime if mime.startswith("font/") else mime + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -294,7 +297,9 @@ def serve(args):
             try:
                 q = parse_qs(parsed.query)
                 if args.discovery:
-                    if parsed.path == "/api/discovery/job":
+                    if parsed.path == "/api/discovery/setup":
+                        self.reply_json({"engine": bool(args.engine), "recorded": bool(args.moment_report)})
+                    elif parsed.path == "/api/discovery/job":
                         self.reply_json(app.status(q["id"][0]))
                     elif parsed.path == "/api/discovery/steering-smoke" and args.steering_report:
                         self.reply(args.steering_report.read_bytes(), "application/json")
@@ -378,6 +383,8 @@ if __name__ == "__main__":
     runs = [options.proof, options.steering_smoke, options.steering_sweep, options.reply_only_smoke, options.moment_proof]
     if (any(runs) or options.steering_report or options.moment_report) and not options.discovery:
         parser.error("Discovery options require --discovery")
+    if options.discovery and options.moment_report is None and EXAMPLE.is_file():
+        options.moment_report = EXAMPLE
     if options.steering_report and not options.steering_report.is_file():
         parser.error("--steering-report must be a saved report file")
     if options.moment_report and not options.moment_report.is_file():
