@@ -1,14 +1,21 @@
 # Stratanatomy
 
-**Inspect a model one token at a time. Change one layer. Compare the answer with a control.**
-
-Stratanatomy is a local research workbench for **Qwen4-35B-A3B**. It adds activation recording and steering to a pinned version of [Strata](https://github.com/Niko1221/Strata). The intervention lasts for the run; it never rewrites the model weights.
-
-![Theatre showing the four streams of five sampled layers and the token they predicted](docs/theatre.png)
-
-**Theatre** lets you scrub through a recorded reply, select a token and examine four streams of model state. **Discovery** is where you explore. Load a starter experiment (pirate talk, rhyme, self-doubt, gloom, the moment the model says “Wait”) or bring your own idea. It compares two groups of prompts or reply moments, learns a direction from their differences and tests it on examples held out by problem. It can replay the same prompt with no intervention, the learned direction and a random direction of the same strength.
+**Reach inside a model and push. Change one layer, then compare the answer with a control.**
 
 ![Discovery: a stack of 40 layers with one pushed out](docs/discovery.png)
+
+Stratanatomy is a local research workbench for **Qwen4-35B-A3B**. Show the model two kinds of examples, measure how its inner state differs between them, then add that difference back in while it answers something new. Making it answer in French was the first thing we tried. It is not the only thing you can try.
+
+![Discovery's experiment list: French, Pirate, Rhyme, Self-doubt, Gloom, Talk to a five-year-old, Wait, and Your own idea](docs/discovery-experiments.png)
+
+French has a [recorded result](#can-the-same-english-question-get-an-answer-in-french). The others are starting points that load with matched prompts but have not been tested yet.
+
+There are two views:
+
+- **Discovery** compares two groups of prompts or reply moments, learns a direction from their differences and tests it on examples held out by problem. It can replay the same prompt with no intervention, the learned direction and a random direction of the same strength.
+- **Theatre** lets you scrub through a recorded reply, select a token and examine four streams of model state.
+
+It adds activation recording and steering to a pinned version of [Strata](https://github.com/Niko1221/Strata). The intervention lasts for the run; it never rewrites the model weights.
 
 ## Try the recorded experiment
 
@@ -78,6 +85,10 @@ python tools/strata_theatre/server.py --discovery --engine "$ENGINE"
 ```
 
 Open [Discovery](http://127.0.0.1:8771/). Load a starter experiment, or put one prompt per line in each pile. Prefix related lines with a common problem name and a tab to keep them together. Inspect the examples before comparing. A high score means the groups are distinguishable, not that pushing the difference will control behavior. Check the words-only and shuffled baselines.
+
+![Theatre showing the four streams of five sampled layers and the token they predicted](docs/theatre.png)
+
+*Theatre, captured before its headings moved to the new typeface. The layout is the same.*
 
 To record a sample for [Theatre](http://127.0.0.1:8769/), stop Discovery and run:
 
