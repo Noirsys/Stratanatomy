@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Archivo Strata";
+  src: url("/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --paper: #101318;
@@ -15,7 +22,7 @@
   --selection-border: #718867;
   --field: #12171f;
   --stroke: #59677a;
-  font: 15px/1.45 "Liberation Sans", Arial, sans-serif;
+  font: 15px/1.45 "Archivo Strata", "Liberation Sans", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -28,8 +35,8 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
 a { color: inherit; text-underline-offset: 4px; }
 h1, h2, h3, p, dl, dd { margin: 0; }
-h1, h2 { font-family: "FreeSerif", Georgia, serif; font-weight: 400; letter-spacing: -.036em; }
-h2 { font-size: 27px; line-height: 1; }
+h1, h2 { font-stretch: 116%; font-weight: 800; letter-spacing: -.025em; }
+h2 { font-size: 21px; line-height: 1.05; }
 .mast { min-height: 62px; border-bottom: 1px solid var(--border); padding: 0 max(28px, calc((100vw - 1500px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand, .mast-right { display: flex; align-items: center; gap: 11px; }
 .brand { font-size: 20px; letter-spacing: -.05em; }
@@ -45,15 +52,15 @@ h2 { font-size: 27px; line-height: 1; }
 .mast-model { border-left: 1px solid var(--border); padding-left: 20px; color: var(--muted); }
 main { width: min(1500px, calc(100% - 56px)); margin: auto; }
 .intro { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 35px 0 28px; }
-.intro h1 { font-size: clamp(46px, 5.5vw, 86px); line-height: .94; }
+.intro h1 { font-size: clamp(38px, 4.6vw, 70px); line-height: .94; }
 .intro h1 span { color: var(--red); }
-.intro p { color: var(--muted); margin-top: 12px; font-size: 16px; }
+.intro p { color: var(--muted); margin-top: 12px; font-size: 16px; max-width: 72ch; }
 .jump { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--red); border-bottom: 1px solid var(--red); padding: 0 0 4px; white-space: nowrap; }
 .jump span { margin-left: 7px; }
 .board { display: grid; grid-template-columns: 185px minmax(0, 1fr) 297px; gap: 20px; align-items: start; }
 .sidebar { padding: 14px 15px 0 0; border-top: 1px solid var(--stroke); min-width: 0; }
 .sidebar-heading, .instrument-heading, .field-heading, .transcript-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.sidebar-heading h2 { font-size: 24px; }
+.sidebar-heading h2 { font-size: 20px; }
 .sidebar-heading span, .section-label, .token-meta dt, .scale-axis, .field-note, .operation-note { font-size: 12px; color: var(--muted); }
 #cases { display: grid; gap: 4px; margin: 16px 0; }
 .case { text-align: left; display: grid; grid-template-columns: 23px 1fr; column-gap: 7px; row-gap: 1px; align-items: start; border: 1px solid transparent; background: transparent; padding: 9px 6px; border-radius: 4px; }
@@ -71,7 +78,7 @@ main { width: min(1500px, calc(100% - 56px)); margin: auto; }
 .observatory, .instruments { display: grid; align-content: start; gap: 16px; min-width: 0; }
 .signal { background: var(--navy); color: #fbfbf4; border: 1px solid var(--border); border-radius: 8px 8px 4px 4px; min-width: 0; overflow: hidden; }
 .signal-header { padding: 21px 21px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.signal-header h2 { font-size: 35px; }
+.signal-header h2 { font-size: 27px; }
 .signal-header p { color: #c0cad9; font-size: 13px; margin-top: 6px; }
 .map-view { flex: none; color: #c0cad9; font-size: 11px; display: grid; gap: 3px; }
 .map-view select { color: #ebedf7; border: 1px solid #556586; background: #222d45; padding: 5px 8px; border-radius: 3px; max-width: 155px; font-size: 12px; }
@@ -112,9 +119,9 @@ main { width: min(1500px, calc(100% - 56px)); margin: auto; }
 .stream-tile canvas { display: block; width: 100%; height: 60px; }
 .field-note { margin-top: 8px; }
 .specimen { border-top: 3px solid var(--green); }
-.instrument-heading h2 { font-size: 25px; }
+.instrument-heading h2 { font-size: 20px; }
 #layer-chip { font: 11px "Liberation Mono", monospace; border: 1px solid var(--selection-border); background: var(--selected); padding: 4px 6px; border-radius: 3px; white-space: nowrap; }
-.token-display { margin: 11px 0 10px; font: 37px/.98 "FreeSerif", Georgia, serif; overflow-wrap: anywhere; color: var(--lime); min-height: 39px; }
+.token-display { margin: 11px 0 10px; font-size: 32px; font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; color: var(--lime); min-height: 39px; }
 .token-meta { display: grid; grid-template-columns: .8fr 1fr .8fr; gap: 8px; font-variant-numeric: tabular-nums; }
 .token-meta dd { font-size: 14px; margin-top: 3px; }
 .mini-bars { display: grid; gap: 5px; margin-top: 13px; }
@@ -181,7 +188,7 @@ footer { display: flex; justify-content: space-between; gap: 18px; border-top: 1
   .board { grid-template-columns: minmax(0, 1fr); }
   .instruments { grid-row: 3; }
   .signal-header { padding: 12px; }
-  .signal-header h2 { font-size: 29px; }
+  .signal-header h2 { font-size: 23px; }
   .signal-header p { font-size: 11px; }
   #heatmap, .layer-labels { height: 190px; }
   .plot-frame { padding-right: 9px; padding-left: 3px; gap: 5px; }

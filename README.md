@@ -6,7 +6,9 @@ Stratanatomy is a local research workbench for **Qwen4-35B-A3B**. It adds activa
 
 ![Theatre showing the four streams of five sampled layers and the token they predicted](docs/theatre.png)
 
-**Theatre** lets you scrub through a recorded reply, select a token and examine four streams of model state. **Discovery** compares two groups of prompts or reply moments, learns a direction from their differences and tests it on examples held out by problem. It can replay the same prompt with no intervention, the learned direction and a random direction of the same strength.
+**Theatre** lets you scrub through a recorded reply, select a token and examine four streams of model state. **Discovery** is where you explore. Load a starter experiment (pirate talk, rhyme, self-doubt, gloom, the moment the model says “Wait”) or bring your own idea. It compares two groups of prompts or reply moments, learns a direction from their differences and tests it on examples held out by problem. It can replay the same prompt with no intervention, the learned direction and a random direction of the same strength.
+
+![Discovery: a stack of 40 layers with one pushed out](docs/discovery.png)
 
 ## Try the recorded experiment
 
@@ -18,10 +20,10 @@ cd Stratanatomy
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python tools/strata_theatre/server.py --discovery --moment-report examples/language.json
+python tools/strata_theatre/server.py --discovery
 ```
 
-Open **[127.0.0.1:8771/?moment-proof](http://127.0.0.1:8771/?moment-proof)**. Scroll through all 48 comparisons. This is a replay of saved answer excerpts, not live generation. Stop with Ctrl+C.
+Open **[127.0.0.1:8771](http://127.0.0.1:8771/)**. Step through all 48 recorded French comparisons, or load another starter experiment and check its piles. The French result is a replay of saved answer excerpts, not live generation. The other experiments have no recorded result, and running them needs the [engine](#build-the-engine). Stop with Ctrl+C.
 
 ### Can the same English question get an answer in French?
 
@@ -35,7 +37,7 @@ The training set was eight matched English/French prompt pairs. We averaged stat
 
 The remaining steered answer was unclassified. These are [heuristic language calls](tools/strata_theatre/discovery_language.py), not grades for fluency or correctness. A reply can mix languages. The result is specific to this pack, layer, direction and test set. It does not establish a universal language switch. The [example](examples/language.json) contains the matched prompts, answer openings and labels for these arms, not full traces or a trained vector.
 
-![Discovery: the same question with no push, a learned push and a random push](docs/discovery.png)
+![Discovery: 0, 47 and 0 of 48 answers in French, with one question shown side by side](docs/discovery-result.png)
 
 ## Prepare the source and run the checks
 
@@ -75,7 +77,7 @@ export ENGINE="$PWD/build/strata"
 python tools/strata_theatre/server.py --discovery --engine "$ENGINE"
 ```
 
-Open [Discovery](http://127.0.0.1:8771/). Put one prompt per line in each pile. Prefix related lines with a common problem name and a tab to keep them together. Inspect the examples before comparing. A high score means the groups are distinguishable, not that pushing the difference will control behavior. Check the words-only and shuffled baselines.
+Open [Discovery](http://127.0.0.1:8771/). Load a starter experiment, or put one prompt per line in each pile. Prefix related lines with a common problem name and a tab to keep them together. Inspect the examples before comparing. A high score means the groups are distinguishable, not that pushing the difference will control behavior. Check the words-only and shuffled baselines.
 
 To record a sample for [Theatre](http://127.0.0.1:8769/), stop Discovery and run:
 

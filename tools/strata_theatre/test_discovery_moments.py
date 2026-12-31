@@ -7,7 +7,7 @@ from discovery import Comparison, Example
 from discovery_engine import ChatPrompt
 from discovery_moment_proof import project_gpu_seconds, token_parity, training_gate
 from discovery_moment_push import moment_grid
-from discovery_moment_web import moment_options, push_view
+from discovery_moment_web import moment_options, push_target, push_view
 from discovery_moments import Moments, analyze_moments, moment_direction, moment_features, selected_rows, tap_layers
 
 
@@ -138,6 +138,16 @@ class MomentTests(unittest.TestCase):
         self.assertEqual(settings, {1: Moments(), -1: Moments(True, 512, "Wait", 3)})
         self.assertEqual(layer, 8)
         self.assertIsNone(moment_options({"kind": "prompts"}, examples))
+
+    def test_push_target_needs_a_language_difference(self):
+        def replies(label, *languages):
+            return [{"label": label, "answerLanguage": name, "answerCall": name, "broken": []} for name in languages]
+
+        english = replies(-1, *["English"] * 10)
+        self.assertEqual(push_target(replies(1, *["French"] * 10) + english), "French")
+        self.assertIsNone(push_target(replies(1, *["English"] * 10) + english))
+        self.assertIsNone(push_target(replies(1, *["French"] * 8, "English", "English") + english))
+        self.assertIsNone(push_target(english))
 
     def test_three_way_view_uses_exact_strength_scope_and_read_window(self):
         def arm(source, multiple, french, scope="all-positions"):

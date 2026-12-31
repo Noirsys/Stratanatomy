@@ -7,6 +7,8 @@ const number = (value) => value.toLocaleString(undefined, { maximumFractionDigit
 
 let previewId = null;
 let busy = false;
+let engineReady = true;
+let edited = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -62,7 +64,9 @@ function showError(error) {
 function setBusy(value) {
   busy = value;
   $("inspect").disabled = value;
-  compare.disabled = value || !previewId;
+  compare.disabled = value || !previewId || !engineReady;
+  $("layer-slider").disabled = value;
+  for (const band of document.querySelectorAll("button.band")) band.disabled = value;
   for (const input of form.querySelectorAll("input, textarea, select")) {
     input.disabled = value || Boolean(input.closest("[data-moments][hidden], .moment-pattern[hidden]"));
   }
@@ -166,24 +170,30 @@ function findingBlock(name, result, job) {
   return block;
 }
 
-$("pile-kind").addEventListener("change", () => {
+function syncKind() {
   for (const field of form.querySelectorAll("[data-moments]")) field.hidden = $("pile-kind").value !== "moments";
   setBusy(busy);
-});
+}
+$("pile-kind").addEventListener("change", syncKind);
 
-for (const selector of form.querySelectorAll(".moment-selector")) {
-  selector.addEventListener("change", () => {
+// A required field inside a closed <details> would block submitting with no visible reason.
+form.addEventListener("invalid", (event) => {
+  if ($("tuning").contains(event.target)) $("tuning").open = true;
+}, true);
+
+function syncSelectors() {
+  for (const selector of form.querySelectorAll(".moment-selector")) {
     const pattern = selector.closest(".moment-settings").querySelector(".moment-pattern");
     pattern.hidden = selector.value !== "token";
     pattern.querySelector("input").required = selector.value === "token";
-    setBusy(busy);
-  });
+  }
+  setBusy(busy);
 }
-
-setBusy(false);
+for (const selector of form.querySelectorAll(".moment-selector")) selector.addEventListener("change", syncSelectors);
 
 form.addEventListener("input", () => {
   previewId = null;
+  edited = true;
   compare.disabled = true;
   $("inspection").hidden = true;
   clearResult();
@@ -200,6 +210,7 @@ form.addEventListener("submit", async (event) => {
     previewId = preview.id;
     $("previews").replaceChildren(...Object.entries(preview.sets).map(([name, value]) => previewBlock(name, value)));
     $("inspection").hidden = false;
+    $("needs-engine").hidden = engineReady;
     $("inspection-title").focus();
   } catch (error) {
     showError(error);
@@ -303,6 +314,7 @@ async function showSteeringSmoke() {
   mode.addEventListener("change", updateStrengths);
   strength.addEventListener("change", render);
   updateStrengths();
+  document.body.classList.add("smoke");
   form.hidden = true;
   $("steering-smoke").hidden = false;
 }
@@ -312,60 +324,134 @@ if (new URLSearchParams(window.location.search).has("steering-smoke")) {
 }
 
 
-function showMomentPush(pairs, heldOut) {
-  const picker = $("moment-arm");
-  const targetLabel = (reply) => reply.answerCall === "Other language"
-    ? `Other language · ${reply.answerLanguage}` : reply.answerCall;
-  const scopeLabel = (scope) => scope === "reply-only" ? "Reply only" : "Prompt and reply";
-  const scopedFx = (p) => `${scopeLabel(p.scope)} · ${p.multiple}× · ${p.window} tokens`;
-  $("moment-evidence").textContent = heldOut
-    ? "Replies to prompts set aside for testing."
-    : "Replies to prompts used to learn the push.";
-  picker.replaceChildren(...pairs.map((pair, index) => {
-    const option = element("option", scopedFx(pair));
-    option.value = index;
+const ARMS = [
+  { key: "noPush", name: "Left alone", style: "neutral" },
+  { key: "pushed", name: "Pushed", style: "a" },
+  { key: "random", name: "Random push, same size", style: "b" },
+];
+
+function replyCall(reply) {
+  if (reply.broken.length) return `Broken: ${reply.broken.join(", ")}`;
+  return reply.answerCall === "Other language" ? reply.answerLanguage : reply.answerCall;
+}
+
+// One question at a time, three answers side by side, with a map of every question underneath.
+function replayExplorer(root, pairs, heldOut) {
+  let pair;
+  let index = 0;
+  const picker = element("select");
+  picker.append(...pairs.map((item, i) => {
+    const scope = item.scope === "reply-only" ? "Reply only" : "Prompt and reply";
+    const option = element("option", `${scope}, ${item.multiple}× strength, ${item.window} tokens`);
+    option.value = i;
     return option;
   }));
   const preferred = pairs.findIndex((p) => p.multiple === 2 && p.scope === "all-positions" && p.window === 96);
-  if (preferred >= 0) picker.value = String(preferred);
+  picker.value = String(Math.max(0, preferred));
+  const pickerLabel = element("label", "Which push", "push-picker");
+  pickerLabel.append(picker);
+  pickerLabel.hidden = pairs.length < 2;
 
-  function card(heading, reply, style) {
-    const block = element("div", undefined, `pile ${style}`);
-    block.append(element("strong", heading));
-    if (!reply) {
-      block.append(element("p", "No random push at this size was run."));
-      return block;
-    }
-    block.append(element("p", targetLabel(reply), reply.broken.length ? "reply-call broken" : "reply-call"),
-      element("p", reply.answerStart || "No answer before the reply ended.", "reply-start"));
-    return block;
-  }
+  const tally = element("dl", undefined, "tally");
+  const verdict = element("p", undefined, "verdict");
+  const position = element("p", undefined, "minor");
+  const prompt = element("h3", undefined, "asked");
+  const answers = element("div", undefined, "reply-columns");
+  const step = (text, move) => {
+    const button = element("button", text, "quiet");
+    button.type = "button";
+    button.addEventListener("click", () => show(move()));
+    return button;
+  };
+  const size = () => pair.pushed.length;
+  const steps = element("div", undefined, "steps");
+  steps.append(step("Previous", () => (index + size() - 1) % size()), step("Next question", () => (index + 1) % size()),
+    step("Surprise me", () => (index + 1 + Math.floor(Math.random() * Math.max(1, size() - 1))) % size()));
+  const asked = element("div", undefined, "asked-row");
+  const askedText = element("div");
+  askedText.setAttribute("aria-live", "polite");
+  askedText.append(position, prompt);
+  asked.append(askedText, steps);
+  const map = element("div", undefined, "answer-map");
+  const mapNote = element("p", undefined, "minor");
+  const mapBlock = element("div", undefined, "map-block");
+  mapBlock.append(mapNote, map);
 
-  function render() {
-    const pair = pairs[Number(picker.value)];
-    if (!pair) return;
-    const count = (replies) => replies.filter((r) => !r.broken.length && r.answerLanguage === pair.target).length;
-    const target = pair.target;
-    if (target) {
-      const control = pair.random.length ? ` A random push of the same size gave ${count(pair.random)} of ${pair.random.length}.` : "";
-      $("moment-count").textContent = `Pushed toward the ${target} replies, ${count(pair.pushed)} of ${pair.pushed.length} answers came out in ${target}.${control}`;
-    } else {
-      $("moment-count").textContent = "";
-    }
-    $("moment-stamp").replaceChildren(element("span", pair.stamp, pair.stamp === "real" ? "stamp real" : "stamp"));
-    $("moment-replies").replaceChildren(...pair.pushed.map((reply, i) => {
-      const group = element("article", undefined, "finding");
-      const columns = element("div", undefined, "reply-columns");
-      columns.append(card("No push", pair.noPush[i], "neutral"), card("Pushed", reply, "a"),
-        card("Random push · same size", pair.random[i], "b"));
-      group.append(element("h3", reply.prompt), columns);
-      return group;
+  const hits = (reply) => !reply.broken.length && reply.answerLanguage === pair.target;
+
+  function show(next) {
+    index = next;
+    const question = pair.pushed[index];
+    position.textContent = `Question ${index + 1} of ${size()}`;
+    prompt.textContent = question.prompt;
+    answers.replaceChildren(...ARMS.map(({ key, name, style }) => {
+      const reply = pair[key][index];
+      const card = element("div", undefined, `pile ${style}`);
+      const heading = element("p", undefined, "answer-heading");
+      heading.append(element("strong", name));
+      card.append(heading);
+      if (!reply) {
+        card.append(element("p", "No random push at this size was run."));
+        return card;
+      }
+      heading.append(element("span", replyCall(reply), reply.broken.length ? "reply-call broken" : "reply-call"));
+      card.append(element("p", reply.answerStart || "No answer before the reply ended.", "reply-start"));
+      if (!reply.answerStart && reply.thoughtStart) {
+        card.append(element("p", "What it was thinking", "reply-call"), element("p", reply.thoughtStart, "reply-start"));
+      }
+      return card;
     }));
+    for (const [i, button] of Array.from(map.children).entries()) {
+      if (i === index) button.setAttribute("aria-current", "true"); else button.removeAttribute("aria-current");
+    }
   }
-  picker.onchange = render;
-  render();
+
+  function choose() {
+    pair = pairs[Number(picker.value)];
+    const arms = ARMS.filter(({ key }) => pair[key].length);
+    tally.hidden = !pair.target;
+    verdict.replaceChildren();
+    if (pair.target) {
+      tally.replaceChildren(...arms.map(({ key, name, style }) => {
+        const item = element("div", undefined, style);
+        const total = element("dd", String(pair[key].filter(hits).length));
+        total.append(element("span", ` of ${pair[key].length}`));
+        item.append(element("dt", name), total);
+        return item;
+      }));
+      verdict.append(element("span", pair.stamp, pair.stamp === "real" ? "stamp real" : "stamp"),
+        ` Answers in ${pair.target}. ${heldOut ? "None of these questions were used to learn the push." : "These questions were also used to learn the push."}`);
+      mapNote.textContent = `Every question, one column each. Rows run left alone, pushed, random. A filled cell came back in ${pair.target}. Pick a column to read it.`;
+    } else {
+      const broken = pair.pushed.filter((reply) => reply.broken.length).length;
+      verdict.textContent = "There is no automatic score for this one, so you are the judge. Read the answers side by side. If the random push changes them just as much, the push you learned is not special."
+        + (broken ? ` The push broke ${broken} of ${size()} answers.` : "");
+      mapNote.textContent = "Every question, one column each. Rows run left alone, pushed, random. A red cell is a broken answer. Pick a column to read it.";
+    }
+    map.replaceChildren(...pair.pushed.map((question, i) => {
+      const button = element("button");
+      button.type = "button";
+      button.title = question.prompt;
+      button.setAttribute("aria-label", `Question ${i + 1}: ${question.prompt} ${arms.map(({ key, name }) => `${name}: ${replyCall(pair[key][i])}`).join(". ")}`);
+      button.append(...arms.map(({ key }) => {
+        const reply = pair[key][i];
+        return element("i", undefined, reply.broken.length ? "broken" : pair.target && hits(reply) ? "hit" : "");
+      }));
+      button.addEventListener("click", () => show(i));
+      return button;
+    }));
+    show(Math.min(index, size() - 1));
+  }
+
+  picker.addEventListener("change", choose);
+  root.replaceChildren(pickerLabel, tally, verdict, asked, answers, mapBlock);
+  choose();
+}
+
+function showMomentPush(pairs) {
+  replayExplorer($("moment-explorer"), pairs, true);
   $("moment-replay").hidden = false;
-  if (!new URLSearchParams(window.location.search).has("moment-proof")) $("moment-replay-title").focus();
+  $("moment-replay-title").focus();
 }
 
 async function tryMomentPush(id, set, scope) {
@@ -381,7 +467,7 @@ async function tryMomentPush(id, set, scope) {
       const update = await api(`/api/discovery/job?id=${encodeURIComponent(job.id)}`);
       if (update.phase === "error") throw new Error(update.error);
       if (update.phase === "done") {
-        showMomentPush(update.push, true);
+        showMomentPush(update.push);
         break;
       }
       if (update.total) $("status").textContent = `Reading replies for push trial ${update.done + 1} of ${update.total}…`;
@@ -396,15 +482,103 @@ async function tryMomentPush(id, set, scope) {
   }
 }
 
-async function showMomentProof() {
+async function showRecorded() {
   const report = await api("/api/discovery/moment-proof");
   const heldOut = report.heldOut.length > 0;
   const pairs = heldOut ? report.heldOut : report.training;
   if (!pairs.length) throw new Error("There are no pushed replies saved yet.");
-  form.hidden = true;
-  showMomentPush(pairs, heldOut);
+  replayExplorer($("recorded-explorer"), pairs, heldOut);
+  for (const id of ["recorded", "recorded-link", "recorded-cta"]) $(id).hidden = false;
+  if (new URLSearchParams(window.location.search).has("moment-proof") || window.location.hash === "#recorded") {
+    $("recorded-title").focus();
+    $("recorded").scrollIntoView();
+  }
 }
 
-if (new URLSearchParams(window.location.search).has("moment-proof")) {
-  showMomentProof().catch(showError);
+// The layer slab in the hero and the number in the form are the same setting.
+function showLayer(layer) {
+  $("layer-slider").value = layer;
+  $("layer-name").textContent = `Layer ${layer}`;
+  $("layer-note").textContent = layer === 16 ? "is where the French push worked." : "has no result on this page yet.";
+  for (const slab of $("strata").children) slab.classList.toggle("chosen", Number(slab.dataset.layer) === layer);
+}
+
+function pickLayer(layer) {
+  if (busy) return;
+  $("push-layer").value = layer;
+  $("push-layer").dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function buildStrata() {
+  const ramp = [[52, 66, 140], [113, 86, 190], [60, 166, 163], [209, 242, 152], [255, 241, 182]];
+  $("strata").replaceChildren(...Array.from({ length: 40 }, (_, i) => {
+    const layer = 39 - i;
+    const slab = element("i");
+    const at = layer / 39 * (ramp.length - 1);
+    const from = Math.min(ramp.length - 2, Math.floor(at));
+    slab.dataset.layer = layer;
+    slab.style.backgroundColor = `rgb(${ramp[from].map((c, n) => Math.round(c + (ramp[from + 1][n] - c) * (at - from))).join(",")})`;
+    // Uneven edges, like a rock core. They carry no data.
+    slab.style.marginRight = `${(layer * 37 % 11) * 1.6}%`;
+    slab.addEventListener("click", () => pickLayer(layer));
+    return slab;
+  }));
+}
+
+$("layer-slider").addEventListener("input", () => pickLayer(Number($("layer-slider").value)));
+$("push-layer").addEventListener("input", () => {
+  const layer = $("push-layer").valueAsNumber;
+  if (Number.isInteger(layer) && layer >= 0 && layer <= 39) showLayer(layer);
+});
+
+function loadExperiment(item) {
+  if (busy) return;
+  if (edited && (form.elements.a.value.trim() || form.elements.b.value.trim())
+      && !window.confirm("Replace the piles you have in the lab?")) return;
+  const layer = $("push-layer").value;
+  form.reset();
+  const values = { question: item.question || "", a: item.a || "", b: item.b || "", pushLayer: layer, ...item.fields };
+  for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
+  syncKind();
+  syncSelectors();
+  form.dispatchEvent(new Event("input"));
+  edited = false;
+  const lines = (item.a || "").split("\n").length;
+  $("loaded").textContent = item.blank
+    ? "Start with a question. Then fill pile A with what you want more of, and pile B with the plain version of the same prompts."
+    : `${item.name} is loaded with ${lines} matched pairs. Edit anything you like, then check your piles.`;
+  $("lab-title").focus({ preventScroll: true });
+  $("lab").scrollIntoView();
+}
+
+function buildBands(recorded) {
+  $("bands").replaceChildren(...EXPERIMENTS.filter((item) => !item.recorded || recorded).map((item) => {
+    const band = element(item.recorded ? "a" : "button", undefined, "band");
+    if (item.recorded) band.href = "#recorded";
+    else {
+      band.type = "button";
+      band.addEventListener("click", () => loadExperiment(item));
+    }
+    band.append(element("span", item.name, "band-name"), element("span", item.line, "band-line"),
+      element("span", item.recorded ? "See the result" : item.blank ? "Start blank" : "Load it", "band-go"));
+    return band;
+  }));
+}
+
+buildStrata();
+showLayer(16);
+buildBands(false);
+syncKind();
+syncSelectors();
+
+if (!new URLSearchParams(window.location.search).has("steering-smoke")) {
+  api("/api/discovery/setup").then((setup) => {
+    engineReady = setup.engine;
+    $("engine-state").textContent = engineReady ? "Engine connected" : "No engine: replay only";
+    $("engine-state").classList.toggle("on", engineReady);
+    $("engine-state").hidden = false;
+    setBusy(busy);
+    buildBands(setup.recorded);
+    if (setup.recorded) return showRecorded();
+  }).catch(showError);
 }
